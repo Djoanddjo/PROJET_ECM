@@ -1,0 +1,19 @@
+[package]
+name = "ecm-backup"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ecm-core.workspace = true
+ecm-storage.workspace = true
+aes-gcm = "0.10"
+chrono.workspace = true
+percent-encoding = "2"
+serde_json.workspace = true
+rand = "0.8"
+sha2 = "0.10"
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url = "2"
+uuid.workspace = true

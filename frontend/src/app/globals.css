@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@theme {
+  --color-ardoise: #16302b;
+  --color-craie: #f4f6f3;
+  --color-vert: #2f8f6b;
+  --color-jaune: #e8c547;
+  --color-gris: #5b6b67;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-public), system-ui, sans-serif;
+}
+body { background: var(--color-craie); color: var(--color-ardoise); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-jaune); outline-offset: 2px; }

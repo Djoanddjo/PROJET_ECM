@@ -1,0 +1,462 @@
+{
+  "brand": {
+    "tagline": "Run your school from one place."
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "failed": "Incorrect email or password."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Invalid email address."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "empty": "Modules are on the way: start with students.",
+    "welcome": "Hello, {name}",
+    "logout": "Sign out",
+    "modules": {
+      "students": "Students",
+      "classes": "Classes and rosters",
+      "years": "Academic years",
+      "campuses": "Campuses",
+      "subjects": "Subjects",
+      "teachers": "Teachers",
+      "terms": "Terms",
+      "assessments": "Assessments and grades",
+      "fees": "School fees",
+      "invoices": "Invoices and payments",
+      "users": "Users and roles"
+    },
+    "changePassword": "Password"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please retry."
+  },
+  "students": {
+    "title": "Students",
+    "new": "New student",
+    "search": "Search (name, number)",
+    "allStatuses": "All statuses (excluding archived)",
+    "empty": "No students found.",
+    "number": "Number",
+    "name": "Name",
+    "birthDate": "Birth date",
+    "status": "Status",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gender": "Gender",
+    "genderNone": "Not specified",
+    "genderF": "Female",
+    "genderM": "Male",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "back": "Back to list",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "changeStatus": "Change status",
+    "statusLabels": {
+      "admitted": "Admitted",
+      "active": "Active",
+      "transferred": "Transferred",
+      "graduated": "Graduated",
+      "archived": "Archived"
+    },
+    "actions": {
+      "admitted": "Mark admitted",
+      "active": "Activate",
+      "transferred": "Mark transferred",
+      "graduated": "Mark graduated",
+      "archived": "Archive"
+    },
+    "errors": {
+      "invalidDate": "Invalid date.",
+      "required": "This field is required.",
+      "future": "The date must be in the past."
+    },
+    "openModule": "Manage students"
+  },
+  "academic": {
+    "required": "This field is required.",
+    "years": {
+      "title": "Academic years",
+      "label": "Label",
+      "start": "Start",
+      "end": "End",
+      "current": "Current year",
+      "setCurrent": "Set as current",
+      "add": "Add year"
+    },
+    "campuses": {
+      "title": "Campuses",
+      "name": "Name",
+      "address": "Address",
+      "add": "Add campus"
+    },
+    "subjects": {
+      "title": "Subjects",
+      "code": "Code",
+      "name": "Name",
+      "coefficient": "Coefficient",
+      "add": "Add subject"
+    },
+    "classes": {
+      "title": "Classes",
+      "year": "Academic year",
+      "allYears": "All years",
+      "name": "Name",
+      "level": "Level",
+      "campus": "Campus",
+      "capacity": "Capacity",
+      "fill": "Enrolled",
+      "full": "full",
+      "empty": "No classes for this year.",
+      "add": "Create class",
+      "back": "Back to classes"
+    },
+    "roster": {
+      "number": "Number",
+      "student": "Student",
+      "empty": "No students enrolled.",
+      "withdraw": "Withdraw",
+      "enroll": "Enroll a student",
+      "search": "Search a student (name, number)",
+      "enrollAction": "Enroll",
+      "averages": "Averages"
+    },
+    "teachers": {
+      "title": "Teachers",
+      "name": "Name",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "add": "Add teacher",
+      "empty": "No teachers.",
+      "showInactive": "Show inactive"
+    },
+    "assignments": {
+      "title": "Subjects and teachers",
+      "empty": "No subjects assigned to this class.",
+      "hours": "Hours / week",
+      "teacher": "Teacher",
+      "none": "Unassigned",
+      "remove": "Remove",
+      "add": "Assign subject"
+    }
+  },
+  "assessments": {
+    "title": "Assessments and grades",
+    "required": "This field is required.",
+    "year": "Academic year",
+    "class": "Class",
+    "allClasses": "All classes",
+    "term": "Term",
+    "allTerms": "All terms",
+    "subject": "Subject",
+    "name": "Title",
+    "kind": "Type",
+    "max": "Max score",
+    "weight": "Weight",
+    "heldOn": "Date",
+    "status": "Status",
+    "empty": "No assessments.",
+    "add": "Create assessment",
+    "back": "Back",
+    "kinds": {
+      "quiz": "Quiz",
+      "homework": "Homework",
+      "test": "Test",
+      "exam": "Exam"
+    },
+    "state": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "number": "Number",
+    "student": "Student",
+    "score": "Score",
+    "absent": "Absent",
+    "comment": "Comment",
+    "save": "Save grades",
+    "saved": "Grades saved",
+    "publish": "Publish results",
+    "unpublish": "Unpublish",
+    "terms": {
+      "title": "Terms",
+      "name": "Name",
+      "start": "Start",
+      "end": "End",
+      "add": "Add term"
+    },
+    "averages": {
+      "title": "Class averages",
+      "pickTerm": "Choose a term",
+      "note": "Computed out of 20 from published assessments; absences are excluded.",
+      "empty": "No published assessment for this term.",
+      "rank": "Rank",
+      "overall": "Overall average",
+      "generateAll": "Generate report cards (PDF)"
+    }
+  },
+  "finance": {
+    "required": "This field is required.",
+    "error": "Something went wrong.",
+    "year": "Academic year",
+    "amount": "Amount",
+    "total": "Total",
+    "balance": "Balance",
+    "reason": "Reason (min. 3 characters)",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "state": {
+      "unpaid": "Unpaid",
+      "partial": "Partially paid",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "methods": {
+      "cash": "Cash",
+      "bank_transfer": "Bank transfer",
+      "mobile_money": "Mobile money",
+      "cheque": "Cheque"
+    },
+    "fees": {
+      "title": "School fees",
+      "name": "Name",
+      "level": "Level",
+      "allLevels": "All levels",
+      "optional": "optional",
+      "add": "Add fee",
+      "empty": "No fees for this year."
+    },
+    "invoices": {
+      "title": "Invoices",
+      "search": "Search (invoice no., student)",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "overdue": "Overdue",
+      "empty": "No invoices.",
+      "number": "Number",
+      "student": "Student",
+      "due": "Due date",
+      "back": "Back to invoices",
+      "line": "Description",
+      "cancel": "Cancel invoice",
+      "generate": "Generate an invoice",
+      "pickClass": "Choose a class",
+      "class": "Class",
+      "generateAction": "Generate"
+    },
+    "payments": {
+      "title": "Payments",
+      "empty": "No payments.",
+      "receipt": "Receipt",
+      "date": "Date",
+      "method": "Method",
+      "reference": "Reference",
+      "cancel": "Cancel",
+      "cancelled": "Cancelled",
+      "record": "Record a payment",
+      "recordAction": "Collect"
+    },
+    "receipt": {
+      "title": "Payment receipt",
+      "invoice": "Invoice",
+      "paid": "Amount paid",
+      "print": "Print",
+      "pdf": "Download PDF"
+    }
+  },
+  "platform": {
+    "required": "This field is required.",
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "console": "Platform console",
+    "logout": "Sign out",
+    "login": {
+      "title": "Platform console",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in"
+    },
+    "status": {
+      "pending": "Pending",
+      "provisioning": "Provisioning",
+      "active": "Active",
+      "suspended": "Suspended",
+      "archived": "Archived"
+    },
+    "job": {
+      "queued": "Queued",
+      "running": "Running",
+      "succeeded": "Done",
+      "failed": "Failed"
+    },
+    "tenants": {
+      "title": "Schools",
+      "empty": "No schools.",
+      "slug": "Identifier",
+      "name": "Name",
+      "status": "Status",
+      "job": "Provisioning",
+      "retry": "Retry",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "create": "Create a school",
+      "createAction": "Create and provision",
+      "slugHelp": "Identifier (subdomain: lowercase letters, digits, hyphens)",
+      "plan": "Plan",
+      "adminEmail": "Administrator email",
+      "adminFirst": "Administrator first name",
+      "adminLast": "Administrator last name",
+      "adminPassword": "Initial password (min. 12 characters, letter + digit)"
+    },
+    "backups": {
+      "title": "Backups",
+      "note": "One encrypted backup per day for the Control Plane and for each school; the latest is automatically restored every week into a throwaway database to prove it is usable.",
+      "problems": "{count} backup(s) or verification(s) failed: see details below.",
+      "empty": "No backups yet.",
+      "scope": "Scope",
+      "control": "Control Plane",
+      "date": "Started",
+      "size": "Size",
+      "status": "Backup",
+      "verified": "Verification (test restore)",
+      "state": {
+        "running": "Running",
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "pruned": "Pruned"
+      },
+      "verify": {
+        "ok": "OK",
+        "failed": "Failed"
+      }
+    },
+    "nav": {
+      "tenants": "Schools",
+      "backups": "Backups"
+    }
+  },
+  "documents": {
+    "generating": "Generating…",
+    "failed": "Generation failed.",
+    "timeout": "Still generating: please try again shortly."
+  },
+  "users": {
+    "title": "Users and roles",
+    "search": "Search (name, email)",
+    "name": "User",
+    "roles": "Roles",
+    "status": "Status",
+    "lastLogin": "Last sign-in",
+    "mustChange": "Password must be changed",
+    "error": "Something went wrong.",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}",
+    "linkFailed": "The account was created but linking to the teacher failed.",
+    "state": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "archived": "Archived"
+    },
+    "editRoles": "Roles",
+    "saveRoles": "Save",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "reset": "Reset password",
+    "secret": {
+      "title": "Temporary password for {email}",
+      "note": "Shown only once: give it to the person, who must change it at first sign-in.",
+      "copy": "Copy",
+      "done": "I have noted the password"
+    },
+    "form": {
+      "title": "Create an account",
+      "email": "Email address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "roles": "Roles",
+      "linkTeacher": "Link to teacher record",
+      "noLink": "No link",
+      "create": "Create account"
+    },
+    "password": {
+      "title": "Change my password",
+      "required": "Your password is temporary: choose a new one to continue.",
+      "rules": "At least 12 characters, with at least one letter and one digit. Your other sessions will be signed out.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "submit": "Change password",
+      "mismatch": "The two passwords do not match.",
+      "requiredField": "This field is required."
+    }
+  },
+  "portal": {
+    "title": "Family space",
+    "children": "Children",
+    "grades": "Grades",
+    "finance": "School fees",
+    "term": "Term",
+    "reportCard": "Report card (PDF)",
+    "receipt": "Receipt (PDF)",
+    "overall": "Overall average",
+    "rank": "Rank",
+    "absent": "Absent",
+    "nothingPublished": "No published results for this term.",
+    "noEnrollment": "No active enrollment.",
+    "noChildren": "No student is linked to your account. Please contact the school office.",
+    "noInvoices": "No invoices.",
+    "due": "Due",
+    "balance": "Balance",
+    "payments": "Payments",
+    "error": "Something went wrong.",
+    "state": {
+      "unpaid": "Unpaid",
+      "partial": "Partially paid",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "staff": {
+      "title": "Guardians and portal access",
+      "empty": "No guardians on record.",
+      "primary": "primary",
+      "hasAccount": "Access active",
+      "createAccess": "Create access",
+      "remove": "Remove",
+      "relationship": "Relationship",
+      "searchExisting": "Link an existing guardian (name, email, phone)",
+      "link": "Link",
+      "addNew": "Add a new guardian",
+      "addAction": "Add and link",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "studentAccess": "Create access for the student",
+      "required": "This field is required.",
+      "error": "Something went wrong.",
+      "rel": {
+        "mother": "Mother",
+        "father": "Father",
+        "guardian": "Guardian",
+        "other": "Other"
+      }
+    }
+  }
+}

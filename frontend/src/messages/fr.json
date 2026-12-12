@@ -1,0 +1,462 @@
+{
+  "brand": {
+    "tagline": "La gestion de votre école, au même endroit."
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "failed": "E-mail ou mot de passe incorrect."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Adresse e-mail invalide."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "empty": "Les modules arrivent : commencez par les élèves.",
+    "welcome": "Bonjour, {name}",
+    "logout": "Se déconnecter",
+    "modules": {
+      "students": "Élèves",
+      "classes": "Classes et effectifs",
+      "years": "Années scolaires",
+      "campuses": "Campus",
+      "subjects": "Matières",
+      "teachers": "Enseignants",
+      "terms": "Périodes",
+      "assessments": "Évaluations et notes",
+      "fees": "Frais de scolarité",
+      "invoices": "Factures et paiements",
+      "users": "Utilisateurs et rôles"
+    },
+    "changePassword": "Mot de passe"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue. Réessayez."
+  },
+  "students": {
+    "title": "Élèves",
+    "new": "Nouvel élève",
+    "search": "Rechercher (nom, matricule)",
+    "allStatuses": "Tous les statuts (hors archivés)",
+    "empty": "Aucun élève trouvé.",
+    "number": "Matricule",
+    "name": "Nom",
+    "birthDate": "Naissance",
+    "status": "Statut",
+    "firstName": "Prénom",
+    "lastName": "Nom de famille",
+    "gender": "Genre",
+    "genderNone": "Non précisé",
+    "genderF": "Féminin",
+    "genderM": "Masculin",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "back": "Retour à la liste",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {total}",
+    "changeStatus": "Changer le statut",
+    "statusLabels": {
+      "admitted": "Admis",
+      "active": "Actif",
+      "transferred": "Transféré",
+      "graduated": "Diplômé",
+      "archived": "Archivé"
+    },
+    "actions": {
+      "admitted": "Marquer admis",
+      "active": "Activer",
+      "transferred": "Marquer transféré",
+      "graduated": "Marquer diplômé",
+      "archived": "Archiver"
+    },
+    "errors": {
+      "invalidDate": "Date invalide.",
+      "required": "Ce champ est obligatoire.",
+      "future": "La date doit être passée."
+    },
+    "openModule": "Gérer les élèves"
+  },
+  "academic": {
+    "required": "Ce champ est obligatoire.",
+    "years": {
+      "title": "Années scolaires",
+      "label": "Libellé",
+      "start": "Début",
+      "end": "Fin",
+      "current": "Année courante",
+      "setCurrent": "Définir comme courante",
+      "add": "Ajouter l'année"
+    },
+    "campuses": {
+      "title": "Campus",
+      "name": "Nom",
+      "address": "Adresse",
+      "add": "Ajouter le campus"
+    },
+    "subjects": {
+      "title": "Matières",
+      "code": "Code",
+      "name": "Nom",
+      "coefficient": "Coefficient",
+      "add": "Ajouter la matière"
+    },
+    "classes": {
+      "title": "Classes",
+      "year": "Année scolaire",
+      "allYears": "Toutes les années",
+      "name": "Nom",
+      "level": "Niveau",
+      "campus": "Campus",
+      "capacity": "Capacité",
+      "fill": "Effectif",
+      "full": "complète",
+      "empty": "Aucune classe pour cette année.",
+      "add": "Créer la classe",
+      "back": "Retour aux classes"
+    },
+    "roster": {
+      "number": "Matricule",
+      "student": "Élève",
+      "empty": "Aucun élève inscrit.",
+      "withdraw": "Retirer",
+      "enroll": "Inscrire un élève",
+      "search": "Rechercher un élève (nom, matricule)",
+      "enrollAction": "Inscrire",
+      "averages": "Moyennes"
+    },
+    "teachers": {
+      "title": "Enseignants",
+      "name": "Nom",
+      "firstName": "Prénom",
+      "lastName": "Nom de famille",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "status": "Statut",
+      "active": "Actif",
+      "inactive": "Désactivé",
+      "activate": "Réactiver",
+      "deactivate": "Désactiver",
+      "add": "Ajouter l'enseignant",
+      "empty": "Aucun enseignant.",
+      "showInactive": "Afficher les désactivés"
+    },
+    "assignments": {
+      "title": "Matières et enseignants",
+      "empty": "Aucune matière affectée à cette classe.",
+      "hours": "Heures / semaine",
+      "teacher": "Enseignant",
+      "none": "Non affecté",
+      "remove": "Retirer",
+      "add": "Affecter la matière"
+    }
+  },
+  "assessments": {
+    "title": "Évaluations et notes",
+    "required": "Ce champ est obligatoire.",
+    "year": "Année scolaire",
+    "class": "Classe",
+    "allClasses": "Toutes les classes",
+    "term": "Période",
+    "allTerms": "Toutes les périodes",
+    "subject": "Matière",
+    "name": "Intitulé",
+    "kind": "Type",
+    "max": "Barème",
+    "weight": "Pondération",
+    "heldOn": "Date",
+    "status": "État",
+    "empty": "Aucune évaluation.",
+    "add": "Créer l'évaluation",
+    "back": "Retour",
+    "kinds": {
+      "quiz": "Interrogation",
+      "homework": "Devoir maison",
+      "test": "Devoir surveillé",
+      "exam": "Examen"
+    },
+    "state": {
+      "draft": "Brouillon",
+      "published": "Publiée"
+    },
+    "number": "Matricule",
+    "student": "Élève",
+    "score": "Note",
+    "absent": "Absent",
+    "comment": "Commentaire",
+    "save": "Enregistrer les notes",
+    "saved": "Notes enregistrées",
+    "publish": "Publier les résultats",
+    "unpublish": "Dépublier",
+    "terms": {
+      "title": "Périodes",
+      "name": "Nom",
+      "start": "Début",
+      "end": "Fin",
+      "add": "Ajouter la période"
+    },
+    "averages": {
+      "title": "Moyennes de la classe",
+      "pickTerm": "Choisir une période",
+      "note": "Calculées sur 20 à partir des évaluations publiées ; les absences sont exclues.",
+      "empty": "Aucune évaluation publiée pour cette période.",
+      "rank": "Rang",
+      "overall": "Moyenne générale",
+      "generateAll": "Générer les bulletins PDF"
+    }
+  },
+  "finance": {
+    "required": "Ce champ est obligatoire.",
+    "error": "Une erreur est survenue.",
+    "year": "Année scolaire",
+    "amount": "Montant",
+    "total": "Total",
+    "balance": "Solde",
+    "reason": "Motif (3 caractères min.)",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {total}",
+    "state": {
+      "unpaid": "Impayée",
+      "partial": "Partiellement payée",
+      "paid": "Soldée",
+      "cancelled": "Annulée"
+    },
+    "methods": {
+      "cash": "Espèces",
+      "bank_transfer": "Virement",
+      "mobile_money": "Mobile money",
+      "cheque": "Chèque"
+    },
+    "fees": {
+      "title": "Frais de scolarité",
+      "name": "Libellé",
+      "level": "Niveau",
+      "allLevels": "Tous niveaux",
+      "optional": "facultatif",
+      "add": "Ajouter le frais",
+      "empty": "Aucun frais pour cette année."
+    },
+    "invoices": {
+      "title": "Factures",
+      "search": "Rechercher (n° facture, élève)",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "overdue": "En retard",
+      "empty": "Aucune facture.",
+      "number": "Numéro",
+      "student": "Élève",
+      "due": "Échéance",
+      "back": "Retour aux factures",
+      "line": "Désignation",
+      "cancel": "Annuler la facture",
+      "generate": "Générer une facture",
+      "pickClass": "Choisir une classe",
+      "class": "Classe",
+      "generateAction": "Générer"
+    },
+    "payments": {
+      "title": "Paiements",
+      "empty": "Aucun paiement.",
+      "receipt": "Reçu",
+      "date": "Date",
+      "method": "Mode",
+      "reference": "Référence",
+      "cancel": "Annuler",
+      "cancelled": "Annulé",
+      "record": "Enregistrer un paiement",
+      "recordAction": "Encaisser"
+    },
+    "receipt": {
+      "title": "Reçu de paiement",
+      "invoice": "Facture",
+      "paid": "Montant payé",
+      "print": "Imprimer",
+      "pdf": "Télécharger le PDF"
+    }
+  },
+  "platform": {
+    "required": "Ce champ est obligatoire.",
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue.",
+    "console": "Console plateforme",
+    "logout": "Se déconnecter",
+    "login": {
+      "title": "Console plateforme",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter"
+    },
+    "status": {
+      "pending": "En attente",
+      "provisioning": "Provisionnement",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "archived": "Archivé"
+    },
+    "job": {
+      "queued": "En file d'attente",
+      "running": "En cours",
+      "succeeded": "Terminé",
+      "failed": "Échec"
+    },
+    "tenants": {
+      "title": "Établissements",
+      "empty": "Aucun établissement.",
+      "slug": "Identifiant",
+      "name": "Nom",
+      "status": "Statut",
+      "job": "Provisionnement",
+      "retry": "Relancer",
+      "suspend": "Suspendre",
+      "reactivate": "Réactiver",
+      "create": "Créer un établissement",
+      "createAction": "Créer et provisionner",
+      "slugHelp": "Identifiant (sous-domaine : lettres minuscules, chiffres, tirets)",
+      "plan": "Offre",
+      "adminEmail": "E-mail de l'administrateur",
+      "adminFirst": "Prénom de l'administrateur",
+      "adminLast": "Nom de l'administrateur",
+      "adminPassword": "Mot de passe initial (12 caractères min., lettre + chiffre)"
+    },
+    "backups": {
+      "title": "Sauvegardes",
+      "note": "Une sauvegarde chiffrée par jour pour le Control Plane et pour chaque établissement ; la dernière est restaurée automatiquement chaque semaine dans une base jetable pour prouver qu'elle est exploitable.",
+      "problems": "{count} sauvegarde(s) ou vérification(s) en échec : voir le détail ci-dessous.",
+      "empty": "Aucune sauvegarde pour le moment.",
+      "scope": "Périmètre",
+      "control": "Control Plane",
+      "date": "Début",
+      "size": "Taille",
+      "status": "Sauvegarde",
+      "verified": "Vérification (restauration test)",
+      "state": {
+        "running": "En cours",
+        "succeeded": "Réussie",
+        "failed": "Échec",
+        "pruned": "Élaguée"
+      },
+      "verify": {
+        "ok": "Conforme",
+        "failed": "Échec"
+      }
+    },
+    "nav": {
+      "tenants": "Établissements",
+      "backups": "Sauvegardes"
+    }
+  },
+  "documents": {
+    "generating": "Génération…",
+    "failed": "La génération a échoué.",
+    "timeout": "Génération en cours : réessayez dans un instant."
+  },
+  "users": {
+    "title": "Utilisateurs et rôles",
+    "search": "Rechercher (nom, e-mail)",
+    "name": "Utilisateur",
+    "roles": "Rôles",
+    "status": "Statut",
+    "lastLogin": "Dernière connexion",
+    "mustChange": "Mot de passe à changer",
+    "error": "Une erreur est survenue.",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {total}",
+    "linkFailed": "Le compte est créé mais le lien avec l'enseignant a échoué.",
+    "state": {
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "archived": "Archivé"
+    },
+    "editRoles": "Rôles",
+    "saveRoles": "Enregistrer",
+    "suspend": "Suspendre",
+    "reactivate": "Réactiver",
+    "reset": "Réinitialiser le mot de passe",
+    "secret": {
+      "title": "Mot de passe temporaire de {email}",
+      "note": "Affiché une seule fois : transmettez-le à la personne, qui devra le changer à sa première connexion.",
+      "copy": "Copier",
+      "done": "J'ai noté le mot de passe"
+    },
+    "form": {
+      "title": "Créer un compte",
+      "email": "Adresse e-mail",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "roles": "Rôles",
+      "linkTeacher": "Lier à la fiche enseignant",
+      "noLink": "Aucune liaison",
+      "create": "Créer le compte"
+    },
+    "password": {
+      "title": "Changer mon mot de passe",
+      "required": "Votre mot de passe est temporaire : choisissez-en un nouveau pour continuer.",
+      "rules": "12 caractères minimum, avec au moins une lettre et un chiffre. Vos autres sessions seront déconnectées.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "submit": "Changer le mot de passe",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "requiredField": "Ce champ est obligatoire."
+    }
+  },
+  "portal": {
+    "title": "Espace famille",
+    "children": "Enfants",
+    "grades": "Notes",
+    "finance": "Frais de scolarité",
+    "term": "Période",
+    "reportCard": "Bulletin (PDF)",
+    "receipt": "Reçu (PDF)",
+    "overall": "Moyenne générale",
+    "rank": "Rang",
+    "absent": "Absent(e)",
+    "nothingPublished": "Aucun résultat publié pour cette période.",
+    "noEnrollment": "Aucune inscription active.",
+    "noChildren": "Aucun élève n'est rattaché à votre compte. Contactez le secrétariat de l'établissement.",
+    "noInvoices": "Aucune facture.",
+    "due": "Échéance",
+    "balance": "Solde",
+    "payments": "Paiements",
+    "error": "Une erreur est survenue.",
+    "state": {
+      "unpaid": "Impayée",
+      "partial": "Partiellement payée",
+      "paid": "Soldée",
+      "cancelled": "Annulée"
+    },
+    "staff": {
+      "title": "Responsables légaux et accès au portail",
+      "empty": "Aucun responsable enregistré.",
+      "primary": "principal",
+      "hasAccount": "Accès actif",
+      "createAccess": "Créer l'accès",
+      "remove": "Retirer",
+      "relationship": "Lien de parenté",
+      "searchExisting": "Lier un responsable existant (nom, e-mail, téléphone)",
+      "link": "Lier",
+      "addNew": "Ajouter un nouveau responsable",
+      "addAction": "Ajouter et lier",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "studentAccess": "Créer un accès pour l'élève",
+      "required": "Ce champ est obligatoire.",
+      "error": "Une erreur est survenue.",
+      "rel": {
+        "mother": "Mère",
+        "father": "Père",
+        "guardian": "Tuteur",
+        "other": "Autre"
+      }
+    }
+  }
+}

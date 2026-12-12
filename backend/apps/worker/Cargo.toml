@@ -1,0 +1,19 @@
+[package]
+name = "ecm-worker"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ecm-platform.workspace = true
+ecm-backup.workspace = true
+ecm-documents.workspace = true
+ecm-storage.workspace = true
+ecm-tenancy.workspace = true
+ecm-core.workspace = true
+uuid.workspace = true
+dotenvy.workspace = true
+sqlx.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

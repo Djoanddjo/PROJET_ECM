@@ -1,0 +1,10 @@
+[package]
+name = "ecm-audit"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ecm-core.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+uuid.workspace = true

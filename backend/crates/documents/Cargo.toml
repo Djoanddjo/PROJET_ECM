@@ -1,0 +1,17 @@
+[package]
+name = "ecm-documents"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ecm-core.workspace = true
+ecm-finance.workspace = true
+ecm-assessments.workspace = true
+ecm-storage.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+sha2 = "0.10"
+sqlx.workspace = true
+tracing.workspace = true
+uuid.workspace = true

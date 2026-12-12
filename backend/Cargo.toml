@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = ["apps/api", "apps/worker", "crates/core", "crates/tenancy", "crates/students", "crates/auth", "crates/audit", "crates/academic", "crates/assessments", "crates/finance", "crates/platform", "crates/storage", "crates/documents", "crates/backup", "crates/portal"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Proprietary"
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+rust_decimal = { version = "1", features = ["serde-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls", "uuid", "chrono", "migrate", "macros", "json", "rust_decimal"] }
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["trace", "cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+ecm-core = { path = "crates/core" }
+ecm-tenancy = { path = "crates/tenancy" }
+ecm-students = { path = "crates/students" }
+ecm-auth = { path = "crates/auth" }
+ecm-audit = { path = "crates/audit" }
+ecm-academic = { path = "crates/academic" }
+ecm-assessments = { path = "crates/assessments" }
+ecm-finance = { path = "crates/finance" }
+ecm-platform = { path = "crates/platform" }
+ecm-storage = { path = "crates/storage" }
+ecm-documents = { path = "crates/documents" }
+ecm-backup = { path = "crates/backup" }
+ecm-portal = { path = "crates/portal" }
+
+# Argon2 est très lent en debug : on l'optimise même en dev (connexions et tests d'intégration).
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

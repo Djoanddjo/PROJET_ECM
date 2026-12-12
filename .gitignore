@@ -1,0 +1,43 @@
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dépendances
+node_modules/
+.venv/
+venv/
+
+# Compilation et fichiers générés
+target/
+.next/
+dist/
+build/
+coverage/
+out/
+
+# Journaux
+*.log
+logs/
+
+# IDE et éditeurs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+tmp/
+temp/
+*.tsbuildinfo
