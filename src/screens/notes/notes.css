@@ -1,0 +1,43 @@
+/* ============================================================================
+   GESCOLA · Carnet de notes & bulletins
+   ============================================================================ */
+
+/* ============ CARNET DE NOTES & BULLETINS ============ */
+.notes-toolbar{display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; margin-bottom:18px;}
+.notes-toolbar .insc-field{min-width:160px;}
+.notes-teacher-tag{
+  font-family:var(--font-mono); font-size:10.5px; color:var(--ink-soft);
+  border:1.5px dashed var(--line); border-radius:16px; padding:5px 12px; display:inline-block; margin-bottom:14px;
+}
+.notes-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.notes-list li{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:10px 12px; border:1.5px solid var(--line); border-radius:9px; background:var(--paper);
+}
+.notes-list li .regis-name{min-width:170px;}
+.notes-list li input[type=number]{
+  width:80px; font-family:var(--font-body); font-size:14px; padding:7px 9px;
+  border-radius:6px; border:1.5px solid var(--line); background:var(--paper);
+}
+.notes-history{margin-top:26px;}
+.notes-history-item{
+  border:1.5px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; background:var(--paper-2);
+}
+.notes-history-item h5{margin:0 0 8px; font-size:13.5px;}
+.notes-history-item .notes-history-meta{font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); margin-bottom:10px;}
+.notes-history-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px 14px; font-size:13px;}
+.notes-history-grid span.abs{color:var(--ink-soft); font-style:italic;}
+
+.bulletin-card{
+  border:1.5px solid var(--line); border-radius:14px; padding:26px 30px; background:var(--paper); margin-bottom:24px;
+  page-break-after:always;
+}
+.bulletin-card:last-child{page-break-after:auto;}
+.bulletin-title{text-align:center; font-family:var(--font-display); margin:10px 0 4px;}
+.bulletin-sub{text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); margin:0 0 18px;}
+.bulletin-eleve-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13.5px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px dotted var(--line);}
+table.bulletin-table{width:100%; border-collapse:collapse; margin-bottom:16px;}
+table.bulletin-table th, table.bulletin-table td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; font-size:13.5px;}
+table.bulletin-table th{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--ink-soft);}
+.bulletin-general-row{display:flex; justify-content:space-between; font-weight:700; font-size:15px; padding-top:6px;}
+.bulletin-mention{text-align:center; font-family:var(--font-mono); font-size:12.5px; margin-top:10px; color:var(--primaire-dark);}

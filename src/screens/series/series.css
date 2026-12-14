@@ -1,0 +1,17 @@
+/* ============================================================================
+   GESCOLA · Classes, séries & options (Secondaire)
+   ============================================================================ */
+
+ /* ============ CLASSES, SÉRIES & OPTIONS (Secondaire) ============ */
+ .ser-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-bottom:8px;}
+ .ser-card{border:1.5px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--paper-2);}
+ .ser-card h4{margin:0 0 4px; font-family:var(--font-display); font-size:18px;}
+ .ser-card .ser-meta{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px;}
+ .ser-classe{border:1px solid var(--line); border-radius:9px; padding:9px 11px; margin-bottom:8px; background:var(--paper);}
+ .ser-classe .ser-classe-head{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+ .ser-classe .ser-classe-nom{font-weight:600; font-size:14px;}
+ .ser-opts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+ .ser-opt-chip{font-family:var(--font-mono); font-size:11px; padding:3px 10px; border-radius:14px; background:var(--secondaire-tint); color:var(--secondaire-dark); border:1px solid var(--secondaire);}
+ .ser-opt-chip.empty{background:var(--paper); border:1.5px dashed var(--line); color:var(--ink-soft);}
+ .ser-choice-line{display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:13.5px;}
+ .ser-choice-line span:first-child{color:var(--ink-soft); font-family:var(--font-mono); font-size:12px;}

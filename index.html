@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GESCOLA — Système de Gestion Éducative</title>
+<link rel="stylesheet" href="src/styles/variables.css">
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/layout/header.css">
+<link rel="stylesheet" href="src/styles/screens.css">
+<link rel="stylesheet" href="src/screens/accueil/accueil.css">
+<link rel="stylesheet" href="src/styles/breadcrumb.css">
+<link rel="stylesheet" href="src/screens/section/section.css">
+<link rel="stylesheet" href="src/styles/detail.css">
+<link rel="stylesheet" href="src/styles/composants.css">
+<link rel="stylesheet" href="src/layout/toast.css">
+<link rel="stylesheet" href="src/layout/footer.css">
+<link rel="stylesheet" href="src/styles/responsive.css">
+<link rel="stylesheet" href="src/screens/inscription/inscription.css">
+<link rel="stylesheet" href="src/screens/registre/registre.css">
+<link rel="stylesheet" href="src/screens/emploi-temps/emploi-temps.css">
+<link rel="stylesheet" href="src/screens/notes/notes.css">
+<link rel="stylesheet" href="src/screens/communication/communication.css">
+<link rel="stylesheet" href="src/screens/frais/frais.css">
+<link rel="stylesheet" href="src/screens/sante/sante.css">
+<link rel="stylesheet" href="src/screens/activites/activites.css">
+<link rel="stylesheet" href="src/screens/bibliotheque/bibliotheque.css">
+<link rel="stylesheet" href="src/screens/enseignants/enseignants.css">
+<link rel="stylesheet" href="src/screens/series/series.css">
+<link rel="stylesheet" href="src/themes/glossy-3d.css">
+<link rel="stylesheet" href="src/screens/parametres/parametres.css">
+<link rel="stylesheet" href="src/themes/fonds-ecran.css">
+<link rel="stylesheet" href="src/i18n/rtl.css">
+<link rel="stylesheet" href="src/screens/connexion/connexion.css">
+<link rel="stylesheet" href="src/screens/configuration/configuration.css">
+<link rel="stylesheet" href="src/screens/bienvenue/bienvenue.css">
+<link rel="stylesheet" href="src/screens/admin/admin.css">
+<link rel="stylesheet" href="src/screens/edu/edu.css">
+<link rel="stylesheet" href="src/themes/ice-futur.css">
+<link rel="stylesheet" href="src/screens/org/org.css">
+<link rel="stylesheet" href="src/themes/hud-clair.css">
+</head>
+<body>
+
+<!-- Canevas de fond HUD : ciel, sol réfléchissant, circuits (dessiné par src/core/hud.js) -->
+<canvas id="gescolaHudCircuitBg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand" id="brandHome" tabindex="0" role="button" aria-label="Retour au menu principal">
+      <div class="mark">GES<span>COLA</span></div>
+      <div class="tagline">Système de Gestion Éducative</div>
+    </div>
+    <nav class="hud-nav-pills" aria-label="Accès rapide cycles">
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/primaire'">Primaire</button>
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/secondaire'">Secondaire</button>
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/superieur'">Supérieur</button>
+      <button type="button" class="hud-pill" onclick="document.getElementById('settingsBtn').click()">Configuration</button>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div class="stamp" id="dossierStamp">DOSSIER N° 2026 — ÉTABLISSEMENTS FR/CM</div>
+      <button class="settings-btn" id="logoutBtn" hidden aria-label="Déconnexion"><span class="gear">⏻</span> <span id="logoutLbl">Déconnexion</span></button>
+      <button class="settings-btn" id="settingsBtn" aria-label="Paramètres">
+        <span class="gear">⚙</span> <span id="settingsBtnLabel">Paramètres</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hud-subbar" aria-hidden="true">
+  <div class="hud-tag-left"><span>›</span>PLATEFORME ÉDUCATIVE · ESPACE UNIFIÉ</div>
+  <div class="hud-alert-center" id="hudStatusBanner">SYSTÈME ACTIF · CONNEXION SÉCURISÉE</div>
+</div>
+
+<!-- ================= ÉCRAN 1 : MENU PRINCIPAL ================= -->
+<section class="screen active" id="screen-home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Une plateforme, trois niveaux, un seul classeur</p>
+      <h1 data-i18n="hero_h1">Pilotez le primaire, le secondaire et le supérieur depuis un même registre.</h1>
+      <p class="lede" data-i18n="hero_lede">GESCOLA organise la gestion scolaire et académique comme un classeur physique : chaque niveau a son onglet, ses fiches et ses outils propres — élèves, enseignants, notes, présences, finances — pour que rien ne se perde entre les cycles. Choisissez un niveau pour ouvrir son espace.</p>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= ÉCRAN PARAMÈTRES ================= -->
+<section class="screen" id="screen-settings">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbSettings"></nav>
+    <div class="folder">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" data-i18n="settings_badge">Configuration · Préférences</span>
+          <h2 data-i18n="settings_title">Paramètres</h2>
+          <p data-i18n="settings_intro">Personnalisez la langue de la plateforme et le thème du fond d'écran. Les deux fonctions sont actives et enregistrées automatiquement sur cet appareil.</p>
+        </div>
+        <button class="btn-back" id="backFromSettings" data-i18n="back_home">← Catalogues</button>
+      </div>
+
+      <div class="settings-grid">
+        <!-- LANGUE -->
+        <div class="settings-panel">
+          <div class="settings-panel-head">
+            <span class="settings-ico">🌐</span>
+            <div>
+              <h3 data-i18n="lang_title">Choix de la langue</h3>
+              <p class="settings-panel-sub" data-i18n="lang_sub">Sélectionnez la langue d'affichage de l'interface.</p>
+            </div>
+            <span class="settings-status on" data-i18n="status_active">Activé</span>
+          </div>
+          <div class="lang-options" id="langOptions"></div>
+        </div>
+
+        <!-- THÈME -->
+        <div class="settings-panel">
+          <div class="settings-panel-head">
+            <span class="settings-ico">🎨</span>
+            <div>
+              <h3 data-i18n="theme_title">Thème du fond d'écran</h3>
+              <p class="settings-panel-sub" data-i18n="theme_sub">Choisissez l'ambiance visuelle de la plateforme.</p>
+            </div>
+            <span class="settings-status on" data-i18n="status_active">Activé</span>
+          </div>
+          <div class="theme-options" id="themeOptions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 2 : PAGE D'UNE CATÉGORIE (+ sous-choix pour Supérieur) ================= -->
+<section class="screen" id="screen-section">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbSection"></nav>
+    <div class="folder">
+      <div class="folder-head">
+        <div>
+          <div class="accent-bar" id="sectionAccent"></div>
+          <h2 id="sectionTitle"></h2>
+          <p id="sectionDesc"></p>
+        </div>
+        <div class="head-actions"><button class="btn-back" id="cfgFromSection" type="button">⚙ Configuration</button><button class="btn-back" id="backFromSection">← Menu principal</button></div>
+      </div>
+
+      <div id="sectionStats" class="stats"></div>
+      <div id="sectionSubchoice"></div>
+      <div id="sectionModules" class="modules"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 3 : PAGE D'UN MODULE ================= -->
+<section class="screen" id="screen-module">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbModule"></nav>
+    <div class="folder">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="moduleIdxBadge"></span>
+          <h2 id="moduleTitle"></h2>
+          <p id="moduleDesc"></p>
+        </div>
+        <button class="btn-back" id="backFromModule">← Retour</button>
+      </div>
+
+      <div class="mini-stats" id="moduleMiniStats"></div>
+
+      <div class="detail-grid">
+        <div class="card-block">
+          <h4>Registre — derniers enregistrements</h4>
+          <table class="mock-table" id="moduleTable"></table>
+        </div>
+        <div class="card-block">
+          <div class="feature-list-head">
+            <h4>Fonctionnalités du module</h4>
+            <button class="btn-activate-all" id="activateAllBtn">Activer tout</button>
+          </div>
+          <ul class="feature-list" id="moduleFeatures"></ul>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn primary" data-action="ajouter">+ Ajouter un enregistrement</button>
+        <button class="btn ghost" data-action="exporter">Exporter (PDF / Excel)</button>
+        <button class="btn ghost" data-action="imprimer">Imprimer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 4 : PAGE D'UNE FONCTIONNALITÉ ================= -->
+<section class="screen" id="screen-feature">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbFeature"></nav>
+    <div class="folder">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="featureIdxBadge"></span>
+          <h2 id="featureTitle"></h2>
+          <p id="featureDesc"></p>
+        </div>
+        <button class="btn-back" id="backFromFeature">← Retour</button>
+      </div>
+
+      <div class="mini-stats" id="featureMiniStats"></div>
+
+      <div class="detail-grid">
+        <div class="card-block">
+          <h4>Registre — derniers enregistrements</h4>
+          <table class="mock-table" id="featureTable"></table>
+        </div>
+        <div class="card-block">
+          <div class="feature-list-head">
+            <h4>Statut de la fonctionnalité</h4>
+          </div>
+          <div id="featureStatusBlock"></div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn primary" data-action="ajouter">+ Ajouter un enregistrement</button>
+        <button class="btn ghost" data-action="exporter">Exporter (PDF / Excel)</button>
+        <button class="btn ghost" data-action="imprimer">Imprimer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--================= ÉCRAN 5 : INSCRIPTION & DOSSIER ÉLÈVE ================= -->
+<!--Écran réutilisable pour le Primaire (acte de naissance + bulletin de l'ancienne
+    classe à partir de CP) et le Secondaire (acte de naissance + copie du diplôme +
+    bulletin de l'ancienne classe à partir de la 5e). Le contenu des zones de dépôt
+    et des listes de classes est généré dynamiquement par JS. -->
+<section class="screen" id="screen-inscription">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbInscription"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="inscBadge"></span>
+          <h2 id="inscTitle"></h2>
+          <p id="inscIntro"></p>
+        </div>
+        <button class="btn-back" id="backFromInscription">← Retour</button>
+      </div>
+
+      <!-- en-tête établissement (logo, nom, site web, contacts) -->
+      <div class="insc-letterhead" id="inscLetterhead"></div>
+
+      <!-- dépôt du dossier : une ou plusieurs pièces justificatives (généré en JS) -->
+      <div id="inscUploads"></div>
+
+      <form id="inscForm" autocomplete="off">
+        <fieldset class="insc-fieldset" id="inscFieldsetAuto" disabled-look="true">
+          <legend>Extrait automatiquement de l'acte de naissance</legend>
+          <p class="insc-auto-note">Champs pré-remplis par lecture automatique de l'acte de naissance déposé — vérifiez et corrigez-les si nécessaire.</p>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="f_nom">Nom de l'élève</label><input id="f_nom" name="nom"></div>
+            <div class="insc-field"><label for="f_prenom">Prénom(s) de l'élève</label><input id="f_prenom" name="prenom"></div>
+            <div class="insc-field"><label for="f_dnaiss">Date de naissance</label><input id="f_dnaiss" name="date_naissance" type="date"></div>
+            <div class="insc-field"><label for="f_lnaiss">Lieu de naissance</label><input id="f_lnaiss" name="lieu_naissance"></div>
+            <div class="insc-field"><label for="f_pere">Nom &amp; prénom du père</label><input id="f_pere" name="pere"></div>
+            <div class="insc-field"><label for="f_mere">Nom &amp; prénom de la mère</label><input id="f_mere" name="mere"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="insc-fieldset" id="inscFieldsetManuel" disabled-look="true">
+          <legend>À compléter par l'élève</legend>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="f_classe">Classe</label>
+              <select id="f_classe" name="classe">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field" id="f_serie_field" style="display:none;"><label for="f_serie">Série (choix de l'élève)</label>
+              <select id="f_serie" name="serie">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field" id="f_options_field" style="display:none;"><label>Options choisies</label>
+              <div id="f_options_choisies" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;"></div>
+            </div>
+            <div class="insc-field"><label for="f_annee">Année scolaire</label>
+              <select id="f_annee" name="annee_scolaire">
+                <option value="">— Choisir —</option>
+                <option>2026-2027</option><option>2027-2028</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="f_sexe">Sexe</label>
+              <select id="f_sexe" name="sexe">
+                <option value="">— Choisir —</option>
+                <option>Masculin</option><option>Féminin</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="f_adresse">Adresse du domicile</label><input id="f_adresse" name="adresse"></div>
+            <div class="insc-field"><label for="f_tel_parent">Contact téléphonique parent</label><input id="f_tel_parent" name="tel_parent" type="tel" placeholder="+237 6XX XX XX XX"></div>
+            <div class="insc-field"><label for="f_email_parent">E-mail parent (optionnel)</label><input id="f_email_parent" name="email_parent" type="email"></div>
+          </div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="inscSubmitBtn">Enregistrer le dossier</button>
+          <button type="button" class="btn ghost" id="inscPrintBtn" disabled>🖨️ Imprimer / Télécharger en PDF</button>
+        </div>
+      </form>
+
+      <!-- aperçu imprimable de la fiche -->
+      <div class="insc-preview" id="inscPreview">
+        <div class="insc-sheet print-area" id="insc-printable">
+          <div class="insc-letterhead" id="inscLetterheadPrint"></div>
+          <h3 style="text-align:center;font-family:var(--font-display);margin:6px 0 20px;" id="inscPreviewTitle">Fiche d'inscription de l'élève</h3>
+          <div id="inscPreviewRows"></div>
+          <div id="inscPreviewDocs" style="margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 6 : REGISTRE NUMÉRIQUE DE CLASSE ================= -->
+<section class="screen" id="screen-registre">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbRegistre"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 02</span>
+          <h2>Registre numérique de classe</h2>
+          <p>L'en-tête (établissement, classe, titulaire) se configure automatiquement à partir des paramètres de l'établissement. La fiche de présence des élèves et la note de l'enseignant se remplissent manuellement, chaque jour.</p>
+        </div>
+        <button class="btn-back" id="backFromRegistre">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="regisClasseSelect">Classe :</label> <select id="regisClasseSelect"></select>
+        <span class="regis-date" id="regisDate"></span>
+      </div>
+
+      <div id="regis-printable" class="print-area">
+        <!-- en-tête : entièrement automatique, non modifiable manuellement -->
+        <div class="insc-letterhead" id="regisLetterhead"></div>
+
+        <form id="regisForm" autocomplete="off">
+          <fieldset class="insc-fieldset">
+            <legend>Fiche de présence des élèves — à remplir manuellement</legend>
+            <ul class="regis-attendance-list" id="regisAttendanceList"></ul>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend>Note de présence de l'enseignant pour la leçon — à remplir manuellement</legend>
+            <div class="insc-grid">
+              <div class="insc-field">
+                <label for="regisMatiere">Matière / discipline enseignée</label>
+                <input type="text" id="regisMatiere" placeholder="Ex. Mathématiques">
+              </div>
+              <div class="insc-field">
+                <label for="regisTheme">Thème / titre de la leçon</label>
+                <input type="text" id="regisTheme" placeholder="Ex. Les fractions simples">
+              </div>
+              <div class="insc-field">
+                <label for="regisHeureDebut">Heure de début</label>
+                <input type="time" id="regisHeureDebut">
+              </div>
+              <div class="insc-field">
+                <label for="regisHeureFin">Heure de fin</label>
+                <input type="time" id="regisHeureFin">
+              </div>
+              <div class="insc-field full regis-certify">
+                <label><input type="checkbox" id="regisEffectue"> Je certifie avoir effectivement dispensé ce cours</label>
+              </div>
+              <div class="insc-field full">
+                <label for="regisObservations">Observations de l'enseignant</label>
+                <textarea id="regisObservations" rows="3" style="font-family:var(--font-body);font-size:14px;padding:9px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);resize:vertical;"></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="insc-actions">
+        <button type="button" class="btn primary" id="regisSaveBtn">Enregistrer le registre du jour</button>
+        <button type="button" class="btn ghost" id="regisPrintBtn">🖨️ Imprimer / Télécharger en PDF</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 7 : EMPLOI DU TEMPS & PROGRAMMES ================= -->
+<section class="screen" id="screen-emploi">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbEmploi"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 03</span>
+          <h2>Emploi du temps &amp; programmes des matières</h2>
+          <p>La direction dépose, pour chaque classe, l'emploi du temps et le programme des matières (avec les intitulés de cours fournis par l'enseignant). Les élèves, enseignants et encadreurs peuvent ensuite consulter et télécharger ces documents en lecture seule, sans pouvoir les modifier.</p>
+        </div>
+        <button class="btn-back" id="backFromEmploi">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="emploiClasseSelect">Classe :</label> <select id="emploiClasseSelect"></select>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h4>📅 Emploi du temps</h4>
+          <p class="doc-sub">Document déposé par la direction, au format PDF, afin d'en conserver fidèlement la mise en page à la consultation et au téléchargement.</p>
+
+          <div class="doc-deposit">
+            <span class="doc-role-tag">Dépôt — Direction</span>
+            <label class="doc-upload-label" for="emploiFileEDT">📎 Déposer / remplacer le fichier</label>
+            <input type="file" id="emploiFileEDT" accept=".pdf,application/pdf">
+          </div>
+
+          <div class="doc-consult">
+            <span class="doc-role-tag">Consultation — Élèves, enseignants, encadreurs (lecture seule)</span>
+            <div class="doc-current" id="emploiCurrentEDT"></div>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <h4>📘 Programme des matières</h4>
+          <p class="doc-sub">Document déposé par la direction, avec les intitulés de cours transmis par l'enseignant, au format PDF.</p>
+
+          <div class="doc-deposit">
+            <span class="doc-role-tag">Dépôt — Direction</span>
+            <label class="doc-upload-label" for="emploiFileProg">📎 Déposer / remplacer le fichier</label>
+            <input type="file" id="emploiFileProg" accept=".pdf,application/pdf">
+          </div>
+
+          <div class="doc-consult">
+            <span class="doc-role-tag">Consultation — Élèves, enseignants, encadreurs (lecture seule)</span>
+            <div class="doc-current" id="emploiCurrentProg"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 8 : CARNET DE NOTES & BULLETINS ================= -->
+<section class="screen" id="screen-notes">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbNotes"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="notesIdxBadge"></span>
+          <h2 id="notesTitle"></h2>
+          <p id="notesDesc"></p>
+        </div>
+        <button class="btn-back" id="backFromNotes">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="notesLetterhead"></div>
+
+      <!-- ===== Publication des notes (enseignant) ===== -->
+      <h3 style="margin:26px 0 4px;">Publier les notes d'une évaluation</h3>
+      <p class="notes-teacher-tag">⚠️ Modifiable uniquement par l'enseignant du cours concerné — l'authentification par rôle n'est pas encore implémentée dans cette maquette.</p>
+
+      <form id="notesForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="notes-toolbar">
+            <div class="insc-field"><label for="notesClasse">Classe</label>
+              <select id="notesClasse"></select>
+            </div>
+            <div class="insc-field"><label for="notesMatiere">Matière</label>
+              <input id="notesMatiere" list="notesMatiereList" placeholder="Ex. Mathématiques">
+              <datalist id="notesMatiereList">
+                <option value="Français"></option><option value="Mathématiques"></option>
+                <option value="Éveil scientifique"></option><option value="Histoire-Géographie / ECM"></option>
+                <option value="Anglais"></option><option value="Éducation physique et sportive"></option>
+                <option value="Arts plastiques"></option><option value="Chant / Poésie"></option>
+              </datalist>
+            </div>
+            <div class="insc-field"><label for="notesIntitule">Intitulé de l'évaluation</label>
+              <input id="notesIntitule" placeholder="Ex. Devoir n°1">
+            </div>
+            <div class="insc-field"><label for="notesTrimestre">Trimestre</label>
+              <select id="notesTrimestre">
+                <option value="">— Choisir —</option>
+                <option value="1">Trimestre 1</option>
+                <option value="2">Trimestre 2</option>
+                <option value="3">Trimestre 3</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="notesDate">Date</label>
+              <input type="date" id="notesDate">
+            </div>
+            <div class="insc-field"><label for="notesCoef">Coefficient</label>
+              <input type="number" id="notesCoef" min="1" max="20" step="0.5" value="1" placeholder="Ex. 2">
+            </div>
+            <div class="insc-field"><label for="notesAppreciation">Appréciation (générale de l'évaluation)</label>
+              <input id="notesAppreciation" placeholder="Ex. Travail régulier">
+            </div>
+            <div class="insc-field"><label for="notesEnseignant">Enseignant</label>
+              <input id="notesEnseignant" placeholder="Nom de l'enseignant">
+            </div>
+          </div>
+
+          <ul class="notes-list" id="notesStudentList"></ul>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="notesPublishBtn">Publier les notes</button>
+        </div>
+      </form>
+
+      <div class="notes-history" id="notesHistory"></div>
+
+      <!-- ===== Bulletins (génération automatique) ===== -->
+      <h3 style="margin:34px 0 4px;">Bulletins — génération automatique</h3>
+      <p class="notes-teacher-tag">Calculés à partir des notes publiées ci-dessus. Aucune saisie manuelle.</p>
+
+      <div class="notes-toolbar">
+        <div class="insc-field"><label for="bullClasse">Classe</label>
+          <select id="bullClasse"></select>
+        </div>
+        <div class="insc-field"><label for="bullEleve">Élève</label>
+          <select id="bullEleve"></select>
+        </div>
+        <div class="insc-field"><label for="bullPeriode">Période</label>
+          <select id="bullPeriode">
+            <option value="sequence">Bulletin séquentiel (évaluation)</option>
+            <option value="1">Bulletin — Trimestre 1</option>
+            <option value="2">Bulletin — Trimestre 2</option>
+            <option value="3">Bulletin — Trimestre 3</option>
+            <option value="annee">Bulletin annuel (année complète)</option>
+          </select>
+        </div>
+        <div class="insc-field" id="bullSeqField" style="display:none;"><label for="bullSequence">Évaluation / séquence</label>
+          <select id="bullSequence"></select>
+        </div>
+        <button type="button" class="btn primary" id="bullGenerateBtn" style="align-self:flex-end;">Générer le(s) bulletin(s)</button>
+        <button type="button" class="btn ghost" id="bullPrintBtn" style="align-self:flex-end;" disabled>🖨️ Imprimer / Télécharger en PDF</button>
+      </div>
+
+      <div id="bulletinZone" class="print-area"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 9 : COMMUNICATION PARENTS ================= -->
+<section class="screen" id="screen-comm">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbComm"></nav>
+    <div class="folder">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="commBadge">Primaire · Module 06</span>
+          <h2>Communication parents</h2>
+          <p>Messagerie interne : texte, images, vidéos, convocations en PDF, envoi à plusieurs destinataires, traduction hors-ligne, et appel audio/vidéo.</p>
+        </div>
+        <button class="btn-back" id="backFromComm">← Retour</button>
+      </div>
+
+      <p class="notes-teacher-tag">⚠️ Démonstration locale : sans serveur, les messages restent dans ce navigateur et ne sont pas réellement transmis à un autre appareil. Les contacts « appareil » ne peuvent pas être lus automatiquement (restriction de sécurité des navigateurs) — la liste ci-dessous provient des parents déjà enregistrés via l'inscription, avec possibilité d'en ajouter manuellement.</p>
+
+      <div class="comm-layout">
+        <!-- Contacts -->
+        <div class="comm-contacts">
+          <h4>Contacts</h4>
+          <ul class="comm-contact-list" id="commContactList"></ul>
+          <div class="comm-add-contact">
+            <input type="text" id="commNewContactName" placeholder="Nom du contact">
+            <input type="text" id="commNewContactInfo" placeholder="Téléphone ou e-mail">
+            <button type="button" class="btn ghost" id="commAddContactBtn" style="font-size:11.5px;padding:7px 10px;">+ Ajouter un contact</button>
+          </div>
+        </div>
+
+        <!-- Composition -->
+        <div>
+          <div class="comm-compose">
+            <div class="comm-translate-row">
+              <label style="font-family:var(--font-mono);font-size:12px;">Modèle :</label>
+              <select id="commTemplate">
+                <option value="">— Message libre —</option>
+                <option value="convocation">Convocation à une réunion</option>
+                <option value="absence">Signalement d'absence</option>
+                <option value="annonce">Annonce générale</option>
+                <option value="urgent">Alerte urgente</option>
+              </select>
+              <label style="font-family:var(--font-mono);font-size:12px;">Langue :</label>
+              <select id="commLangue">
+                <option value="fr">Français</option>
+                <option value="en">Anglais</option>
+                <option value="es">Espagnol</option>
+                <option value="de">Allemand</option>
+                <option value="zh">Chinois</option>
+              </select>
+              <button type="button" class="btn ghost" id="commTranslateBtn" style="font-size:11.5px;padding:7px 12px;">🌐 Traduire le texte</button>
+            </div>
+            <p class="comm-translate-note">Les modèles sont traduits fidèlement (hors-ligne). Pour un texte libre, la traduction est approximative (dictionnaire embarqué, hors-ligne) — à relire avant envoi.</p>
+
+            <textarea id="commMessageBody" placeholder="Écrivez votre message…"></textarea>
+
+            <div class="comm-attach-row">
+              <label>🖼️ Image<input type="file" id="commAttachImage" accept="image/*" multiple></label>
+              <label>🎬 Vidéo<input type="file" id="commAttachVideo" accept="video/*" multiple></label>
+              <label>📄 Convocation (PDF)<input type="file" id="commAttachPdf" accept=".pdf,application/pdf" multiple></label>
+            </div>
+            <div class="comm-attach-list" id="commAttachList"></div>
+
+            <div class="insc-actions">
+              <button type="button" class="btn primary" id="commSendBtn">Envoyer aux destinataires sélectionnés</button>
+            </div>
+          </div>
+
+          <div class="comm-thread" id="commThread"></div>
+
+          <!-- Appel audio / vidéo -->
+          <div class="comm-call-panel">
+            <h4>📞 Appel audio / vidéo</h4>
+            <p class="comm-call-note">Appel individuel réel (WebRTC), fonctionnel avec une connexion internet. Sans serveur de signalisation, l'échange du code de connexion se fait manuellement (copier / coller) entre les deux personnes.</p>
+
+            <div class="comm-call-videos">
+              <video id="commLocalVideo" autoplay muted playsinline></video>
+              <video id="commRemoteVideo" autoplay playsinline></video>
+            </div>
+
+            <div class="comm-call-actions">
+              <button type="button" class="btn ghost" id="commCallAudioBtn">🎙️ Démarrer (audio)</button>
+              <button type="button" class="btn ghost" id="commCallVideoBtn">🎥 Démarrer (audio + vidéo)</button>
+              <button type="button" class="btn ghost" id="commCallJoinBtn">Rejoindre un appel</button>
+              <button type="button" class="btn ghost" id="commCallHangupBtn" disabled>Raccrocher</button>
+            </div>
+
+            <div class="comm-call-code" id="commCallCodeZone" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 10 : FRAIS DE SCOLARITÉ ================= -->
+<section class="screen" id="screen-frais">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbFrais"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="fraisBadge">Primaire · Module 09</span>
+          <h2>Frais de scolarité</h2>
+          <p>Le parent déclare un dépôt effectué sur le compte de l'établissement. Une fois le paiement validé par le gestionnaire des finances, l'élève est automatiquement admis définitivement dans l'effectif et un reçu est généré.</p>
+        </div>
+        <button class="btn-back" id="backFromFrais">← Retour</button>
+      </div>
+
+      <p class="notes-teacher-tag">⚠️ Démonstration locale : il ne s'agit pas d'une vraie connexion bancaire (aucun système ne peut se connecter réellement à UBA, NFC, CCA sans accord bancaire et infrastructure de paiement dédiés). Le dépôt est ici déclaré par le parent puis vérifié manuellement par le gestionnaire des finances.</p>
+
+      <!-- compte de dépôt -->
+      <div class="frais-account" id="fraisAccountBox"></div>
+
+      <!-- déclaration d'un dépôt -->
+      <h3 style="margin:22px 0 12px;">Déclarer un dépôt de scolarité</h3>
+      <form id="fraisForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="fraisEleve">Élève concerné</label>
+              <select id="fraisEleve"></select>
+            </div>
+            <div class="insc-field"><label for="fraisMontant">Montant déposé (FCFA)</label>
+              <input type="number" id="fraisMontant" min="0" step="500">
+            </div>
+            <div class="insc-field"><label for="fraisDate">Date du dépôt</label>
+              <input type="date" id="fraisDate">
+            </div>
+            <div class="insc-field"><label for="fraisBanque">Banque utilisée</label>
+              <select id="fraisBanque">
+                <option value="">— Choisir —</option>
+                <option>UBA</option><option>NFC Bank</option><option>CCA Bank</option><option>Autre</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="fraisReference">Référence du virement</label>
+              <input type="text" id="fraisReference" placeholder="Ex. TRX-00234">
+            </div>
+            <div class="insc-field full"><label for="fraisPreuve">Preuve de dépôt (photo ou PDF, facultatif)</label>
+              <input type="file" id="fraisPreuve" accept="image/*,.pdf,application/pdf">
+            </div>
+          </div>
+        </fieldset>
+        <div class="insc-actions">
+          <button type="submit" class="btn primary">Déclarer le dépôt</button>
+        </div>
+      </form>
+
+      <!-- validation par le gestionnaire des finances -->
+      <h3 style="margin:30px 0 4px;">Paiements en attente de validation</h3>
+      <p class="notes-teacher-tag">⚠️ Validation réservée au gestionnaire des finances (rôle non authentifié dans cette maquette).</p>
+      <div id="fraisPendingList"></div>
+
+      <!-- historique -->
+      <h3 style="margin:30px 0 12px;">Historique des paiements validés</h3>
+      <div id="fraisValidatedList"></div>
+
+      <div id="fraisReceiptZone" class="print-area"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 11 : SANTÉ SCOLAIRE ================= -->
+<section class="screen" id="screen-sante">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbSante"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 10</span>
+          <h2>Santé scolaire</h2>
+          <p>Seuls les élèves admis (scolarité payée et validée) ont droit aux soins médicaux. Chaque élève admis dispose d'un carnet médical fourni par le gestionnaire de l'infirmerie, et d'un suivi médical à chaque fin de mois.</p>
+        </div>
+        <button class="btn-back" id="backFromSante">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="santeClasseSelect">Classe :</label> <select id="santeClasseSelect"></select>
+        <label for="santeEleveSelect">Élève :</label> <select id="santeEleveSelect"></select>
+      </div>
+
+      <div id="santeContent"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 12 : ACTIVITÉS EXTRASCOLAIRES (CLUBS) ================= -->
+<section class="screen" id="screen-activites">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbActivites"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 11</span>
+          <h2>Activités extrascolaires — Clubs</h2>
+          <p>Les clubs sont créés et enregistrés par la direction de l'établissement. Chaque élève s'inscrit gratuitement dans un club de son choix. Un club peut demander une affiliation au compte de frais scolaire pour participer à la vie de l'établissement, contre une cotisation fixée par la direction.</p>
+        </div>
+        <button class="btn-back" id="backFromActivites">← Retour</button>
+      </div>
+
+      <h3 style="margin:0 0 4px;">Créer un club (Direction)</h3>
+      <form id="clubForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field"><label for="clubNom">Nom du club</label><input id="clubNom" placeholder="Ex. Club de lecture"></div>
+            <div class="insc-field"><label for="clubResponsable">Encadrant / responsable</label><input id="clubResponsable" placeholder="Nom de l'enseignant ou encadrant"></div>
+            <div class="insc-field full"><label for="clubDescription">Description de l'activité</label><input id="clubDescription" placeholder="Ex. Lecture, échanges et ateliers d'écriture chaque mercredi"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions">
+          <button type="submit" class="btn primary">Créer le club</button>
+        </div>
+      </form>
+
+      <h3 style="margin:28px 0 12px;">Clubs de l'établissement</h3>
+      <div class="club-grid" id="clubGrid"></div>
+
+      <h3 style="margin:10px 0 12px;">Inscription d'un élève à un club</h3>
+      <p class="notes-teacher-tag">Réservée aux élèves admis (scolarité payée et validée). Inscription gratuite, un seul club à la fois par élève.</p>
+      <div class="regis-toolbar">
+        <label for="clubClasseSelect">Classe :</label> <select id="clubClasseSelect"></select>
+        <label for="clubEleveSelect">Élève :</label> <select id="clubEleveSelect"></select>
+      </div>
+      <div id="clubInscriptionZone"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : PRÉSENCES & ABSENCES (Primaire) ================= -->
+<section class="screen" id="screen-presences">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbPresences"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 05</span>
+          <h2>Présences & absences</h2>
+          <p>Pointage quotidien des élèves, justificatifs d'absence et alertes automatiques aux parents en cas d'absence non justifiée.</p>
+        </div>
+        <button class="btn-back" id="backFromPresences">← Retour</button>
+      </div>
+      <div class="regis-toolbar">
+        <label for="presClasseSelect">Classe :</label> <select id="presClasseSelect"></select>
+      </div>
+      <div id="presenceList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : CANTINE SCOLAIRE (Primaire) ================= -->
+<section class="screen" id="screen-cantine">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbCantine"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 07</span>
+          <h2>Cantine scolaire</h2>
+          <p>Menus du jour, inscriptions, suivi des paiements et gestion des allergies alimentaires.</p>
+        </div>
+        <button class="btn-back" id="backFromCantine">← Retour</button>
+      </div>
+      <div class="regis-toolbar">
+        <label for="cantineClasseSelect">Classe :</label> <select id="cantineClasseSelect"></select>
+      </div>
+      <div id="cantineContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : TRANSPORT SCOLAIRE (Primaire) ================= -->
+<section class="screen" id="screen-transport">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbTransport"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 08</span>
+          <h2>Transport scolaire</h2>
+          <p>Circuits de ramassage, affectation aux bus, suivi des trajets et gestion des arrêts.</p>
+        </div>
+        <button class="btn-back" id="backFromTransport">← Retour</button>
+      </div>
+      <div class="regis-toolbar">
+        <label for="transportClasseSelect">Classe :</label> <select id="transportClasseSelect"></select>
+      </div>
+      <div id="transportContent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN 13 : BIBLIOTHÈQUE SCOLAIRE ================= -->
+<section class="screen" id="screen-biblio">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbBiblio"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="bibBadge">Primaire · Module 08</span>
+          <h2>Bibliothèque scolaire</h2>
+          <p>Bibliothèque à la fois présentielle et numérique : recherche, emprunts, réservations, avis, gestion du catalogue et suivi des pénalités. Seuls les élèves admis (scolarité payée et validée) peuvent emprunter ou réserver.</p>
+        </div>
+        <button class="btn-back" id="backFromBiblio">← Retour</button>
+      </div>
+
+      <div class="biblio-presentiel">📚 <strong>Bibliothèque présentielle</strong> — l'établissement dispose également d'un espace de lecture physique sur place, avec les mêmes ouvrages que ceux du catalogue ci-dessous (documents « Physique »).</div>
+
+      <p class="notes-teacher-tag">⚠️ Cette maquette n'a pas encore de système de connexion par utilisateur : toutes les vues (élève, bibliothécaire, direction) sont donc accessibles ici sans authentification, en choisissant l'élève concerné là où c'est nécessaire.</p>
+
+      <div class="biblio-subnav" id="biblioSubnav"></div>
+      <div id="biblioSubcontent"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : GESTION DES ENSEIGNANTS (SECONDAIRE) ================= -->
+<section class="screen" id="screen-enseignants">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbEnseignants"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="ensBadge">Secondaire · Module 02</span>
+          <h2>Gestion des enseignants</h2>
+          <p id="ensIntro">Affectation des matières aux enseignants, définition de leurs emplois du temps et publication des évaluations en ligne — intégrées automatiquement à leur rapport annuel.</p>
+        </div>
+        <button class="btn-back" id="backFromEnseignants">← Retour</button>
+      </div>
+
+      <div class="biblio-subnav" id="ensSubnav"></div>
+      <div id="ensSubcontent"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : CLASSES, SÉRIES & OPTIONS (SECONDAIRE) ================= -->
+<section class="screen" id="screen-series">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbSeries"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="serBadge">Secondaire · Module 03</span>
+          <h2>Classes, séries &amp; options</h2>
+          <p id="serIntro">La direction met à disposition les séries disponibles dans l'établissement (ajout manuel), puis répartit les classes par série. Chaque élève opte librement pour la série de son choix.</p>
+        </div>
+        <button class="btn-back" id="backFromSeries">← Retour</button>
+      </div>
+
+      <div class="biblio-subnav" id="serSubnav"></div>
+      <div id="serSubcontent"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : EXAMENS OFFICIELS ================= -->
+<section class="screen" id="screen-examens">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbExamens"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="examBadge">Secondaire · Module 05</span>
+          <h2>Dépôt du dossier de candidat aux examens officiels</h2>
+          <p>Le candidat dépose son dossier complet d'examen (BEPC, Probatoire ou Baccalauréat) directement sur la plateforme, avec toutes les pièces du dossier scannées. La plateforme vérifie que chaque pièce est présente avant de valider le dépôt.</p>
+        </div>
+        <button class="btn-back" id="backFromExamens">← Retour</button>
+      </div>
+
+      <!-- en-tête établissement (logo, nom, site web, contacts) -->
+      <div class="insc-letterhead" id="examLetterhead"></div>
+
+      <form id="examForm" autocomplete="off">
+        <fieldset class="insc-fieldset" id="examFieldsetIdentite" disabled-look="true">
+          <legend>Identité du candidat</legend>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="exam_nom">Nom du candidat</label><input id="exam_nom" name="nom"></div>
+            <div class="insc-field"><label for="exam_prenom">Prénom(s) du candidat</label><input id="exam_prenom" name="prenom"></div>
+            <div class="insc-field"><label for="exam_examen">Examen concerné</label>
+              <select id="exam_examen" name="examen">
+                <option value="">— Choisir —</option>
+                <option>BEPC</option><option>Probatoire</option><option>Baccalauréat</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="exam_centre">Centre d'examen</label><input id="exam_centre" name="centre"></div>
+            <div class="insc-field"><label for="exam_annee">Année scolaire</label>
+              <select id="exam_annee" name="annee_scolaire">
+                <option value="">— Choisir —</option>
+                <option>2026-2027</option><option>2027-2028</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="exam_tel">Contact téléphonique du candidat / parent</label><input id="exam_tel" name="tel" type="tel" placeholder="+237 6XX XX XX XX"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="insc-fieldset" id="examFieldsetDossier" disabled-look="true">
+          <legend>Pièces du dossier à déposer (scannées)</legend>
+          <p class="insc-auto-note">Déposez chaque pièce requise au format image ou PDF scanné. Toutes les pièces doivent être fournies pour valider le dossier.</p>
+          <div id="examUploads"></div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="examSubmitBtn">Valider le dépôt du dossier</button>
+          <button type="button" class="btn ghost" id="examPrintBtn" disabled>🖨️ Imprimer le récépissé</button>
+        </div>
+      </form>
+
+      <!-- aperçu imprimable du récépissé -->
+      <div class="insc-preview" id="examPreview">
+        <div class="insc-sheet print-area" id="exam-printable">
+          <div class="insc-letterhead" id="examLetterheadPrint"></div>
+          <h3 style="text-align:center;font-family:var(--font-display);margin:6px 0 20px;" id="examPreviewTitle">Récépissé de dépôt de dossier — Examens officiels</h3>
+          <div id="examPreviewRows"></div>
+          <div id="examPreviewDocs" style="margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : ORIENTATION SCOLAIRE ================= -->
+<section class="screen" id="screen-orientation">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbOrientation"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="orBadge">Secondaire · Module 07</span>
+          <h2>Orientation scolaire</h2>
+          <p>Conseils de classe, avis d'orientation et accompagnement de l'élève. Enregistrez la décision d'orientation proposée par le conseil de classe, et suivez les vœux des élèves.</p>
+        </div>
+        <button class="btn-back" id="backFromOrientation">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="orLetterhead"></div>
+
+      <form id="orForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <legend>Avis d'orientation du conseil de classe</legend>
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="or_eleve">Nom de l'élève</label><input id="or_eleve" name="eleve" placeholder="Ex. Jean Mbarga"></div>
+            <div class="insc-field"><label for="or_classe">Classe actuelle</label><input id="or_classe" name="classe_actuelle" placeholder="Ex. 3e"></div>
+            <div class="insc-field"><label for="or_decision">Décision proposée</label>
+              <select id="or_decision" name="decision">
+                <option value="">— Choisir —</option>
+                <option>Maintien dans la classe / série</option>
+                <option>Redoublement</option>
+                <option>Orientation vers une autre série</option>
+                <option>Passage en classe supérieure</option>
+                <option>Avis favorable au passage</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="or_serie">Série / filière visée (si applicable)</label>
+              <select id="or_serie" name="serie">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="or_avis">Avis &amp; recommandations du conseil</label><textarea id="or_avis" name="avis" rows="3" placeholder="Observations, motivations, accompagnement proposé…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="orSubmitBtn">Enregistrer l'avis d'orientation</button>
+        </div>
+      </form>
+
+      <div class="insc-preview show" id="orList">
+        <h3 style="margin:10px 0 12px;">Avis d'orientation enregistrés</h3>
+        <div id="orListContent"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : DISCIPLINE & PRÉSENCE (Secondaire) ================= -->
+<section class="screen" id="screen-discipline">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbDiscipline"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="discBadge">Secondaire · Module 05</span>
+          <h2>Présences &amp; discipline</h2>
+          <p>Pointage quotidien des absences et retards, justificatifs, et registre des mesures disciplinaires (avertissements, retenues, conseils de discipline).</p>
+        </div>
+        <button class="btn-back" id="backFromDiscipline">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="discClasseSelect">Classe :</label> <select id="discClasseSelect"></select>
+        <label for="discDate">Date :</label> <input type="date" id="discDate">
+      </div>
+
+      <h3 style="margin:20px 0 12px;">Feuille de présence</h3>
+      <ul class="regis-attendance-list" id="discAttendanceList"></ul>
+
+      <h3 style="margin:30px 0 12px;">Mesures disciplinaires</h3>
+      <form id="discSanctionForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field"><label for="discEl">Élève</label><select id="discEl"></select></div>
+            <div class="insc-field"><label for="discType">Mesure</label>
+              <select id="discType">
+                <option value="Avertissement">Avertissement</option>
+                <option value="Retenue">Retenue</option>
+                <option value="Exclusion temporaire">Exclusion temporaire</option>
+                <option value="Conseil de discipline">Conseil de discipline</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="discMotif">Motif</label><input id="discMotif" placeholder="Ex. Retard répété, comportement en classe…"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Enregistrer la mesure</button></div>
+      </form>
+
+      <div id="discSanctionList"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : VIE SCOLAIRE (Secondaire) ================= -->
+<section class="screen" id="screen-vie">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbVie"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="vieBadge">Secondaire · Module 10</span>
+          <h2>Vie scolaire</h2>
+          <p>Clubs, associations et événements sportifs &amp; culturels de l'établissement. Les élèves admis peuvent rejoindre un club et s'inscrire aux événements.</p>
+        </div>
+        <button class="btn-back" id="backFromVie">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="vieLetterhead"></div>
+
+      <h3 style="margin:10px 0 12px;">Clubs &amp; associations</h3>
+      <form id="vieClubForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="vieClubNom">Nom du club</label><input id="vieClubNom" placeholder="Ex. Club scientifique, Chorale…"></div>
+            <div class="insc-field"><label for="vieClubResp">Responsable</label><input id="vieClubResp" placeholder="Ex. M. Atangana"></div>
+            <div class="insc-field"><label for="vieClubJour">Jour de réunion</label><input id="vieClubJour" placeholder="Ex. Mercredi"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Ajouter le club</button></div>
+      </form>
+      <div id="vieClubList"></div>
+
+      <h3 style="margin:30px 0 12px;">Événements à venir</h3>
+      <form id="vieEventForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="vieEventNom">Intitulé de l'événement</label><input id="vieEventNom" placeholder="Ex. Tournoi inter-classes"></div>
+            <div class="insc-field"><label for="vieEventDate">Date</label><input type="date" id="vieEventDate"></div>
+            <div class="insc-field"><label for="vieEventLieu">Lieu</label><input id="vieEventLieu" placeholder="Ex. Cour de récréation"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Ajouter l'événement</button></div>
+      </form>
+      <div id="vieEventList"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN : STATISTIQUES & RAPPORTS (Secondaire) ================= -->
+<section class="screen" id="screen-stats">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbStats"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="statsBadge">Secondaire · Module 11</span>
+          <h2>Statistiques &amp; rapports</h2>
+          <p>Tableaux de bord de performance par classe, matière et enseignant, alimentés par les données saisies dans les différents modules.</p>
+        </div>
+        <button class="btn-back" id="backFromStats">← Retour</button>
+      </div>
+
+      <div class="stats" id="statsMain"></div>
+
+      <h3 style="margin:30px 0 12px;">Effectifs par classe</h3>
+      <div class="biblio-stat-box" id="statsClasses"></div>
+
+      <h3 style="margin:30px 0 12px;">Orientation des élèves par série</h3>
+      <div class="biblio-stat-box" id="statsSeries"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRANS : UNIVERSITÉ (Supérieur) — un écran par module ================= -->
+<!-- 0. Admissions & inscriptions LMD -->
+<section class="screen" id="screen-uni-admissions">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-admissions"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 01</span>
+        <h2>Admissions &amp; inscriptions LMD</h2>
+        <p>Dossiers de candidature, concours d'entrée et inscriptions administratives / pédagogiques.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-admissions"></div>
+      <div id="content-uni-admissions"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Facultés, départements & filières -->
+<section class="screen" id="screen-uni-facultes">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-facultes"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 02</span>
+        <h2>Facultés, départements &amp; filières</h2>
+        <p>Organisation des unités d'enseignement (UE) et parcours Licence, Master, Doctorat.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-facultes"></div>
+      <div id="content-uni-facultes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Crédits ECTS & cursus -->
+<section class="screen" id="screen-uni-ects">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-ects"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 03</span>
+        <h2>Crédits ECTS &amp; cursus</h2>
+        <p>Suivi de la progression, capitalisation des crédits et passerelles entre filières.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-ects"></div>
+      <div id="content-uni-ects"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Emplois du temps & amphis -->
+<section class="screen" id="screen-uni-emplois">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-emplois"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 04</span>
+        <h2>Emplois du temps &amp; amphis</h2>
+        <p>Réservation de salles et amphithéâtres, planification des enseignements.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-emplois"></div>
+      <div id="content-uni-emplois"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Notes & délibérations -->
+<section class="screen" id="screen-uni-notes">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-notes"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 05</span>
+        <h2>Notes &amp; délibérations</h2>
+        <p>Relevés de notes, jurys, délibérations de fin de semestre et diplômes.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-notes"></div>
+      <div id="content-uni-notes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Corps enseignant-chercheur -->
+<section class="screen" id="screen-uni-enseignants">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-enseignants"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 06</span>
+        <h2>Corps enseignant-chercheur</h2>
+        <p>Charges d'enseignement, encadrement de thèses et évaluations pédagogiques.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-enseignants"></div>
+      <div id="content-uni-enseignants"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Bibliothèque universitaire -->
+<section class="screen" id="screen-uni-biblio">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-biblio"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 07</span>
+        <h2>Bibliothèque universitaire</h2>
+        <p>Fonds documentaire, ressources numériques et espaces de recherche.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-biblio"></div>
+      <div id="content-uni-biblio"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Bourses & aides financières -->
+<section class="screen" id="screen-uni-bourses">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-bourses"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 08</span>
+        <h2>Bourses &amp; aides financières</h2>
+        <p>Attribution des bourses d'État, prêts étudiants et exonérations.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-bourses"></div>
+      <div id="content-uni-bourses"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Recherche & publications -->
+<section class="screen" id="screen-uni-recherche">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-recherche"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 09</span>
+        <h2>Recherche &amp; publications</h2>
+        <p>Suivi des laboratoires, projets financés et production scientifique.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-recherche"></div>
+      <div id="content-uni-recherche"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Stages & insertion professionnelle -->
+<section class="screen" id="screen-uni-stages">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-stages"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 10</span>
+        <h2>Stages &amp; insertion professionnelle</h2>
+        <p>Conventions de stage, suivi des tuteurs et devenir des diplômés.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-stages"></div>
+      <div id="content-uni-stages"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Vie associative & campus -->
+<section class="screen" id="screen-uni-campus">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-uni-campus"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Université · Module 11</span>
+        <h2>Vie associative &amp; campus</h2>
+        <p>Associations étudiantes, logement universitaire et services aux étudiants.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/universite')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-uni-campus"></div>
+      <div id="content-uni-campus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-catalogue">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-catalogue"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 01</span>
+        <h2>Catalogue des formations</h2>
+        <p>Modules courts, thématiques et sessions par métier (BTP, informatique, santé, hôtellerie).</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-catalogue"></div>
+      <div id="content-cfs-catalogue"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-inscriptions">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-inscriptions"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 02</span>
+        <h2>Inscriptions & sessions</h2>
+        <p>Gestion des cohortes, calendriers de sessions et listes d'attente.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-inscriptions"></div>
+      <div id="content-cfs-inscriptions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-formateurs">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-formateurs"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 03</span>
+        <h2>Formateurs & intervenants</h2>
+        <p>Profils, disponibilités et évaluation des formateurs vacataires.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-formateurs"></div>
+      <div id="content-cfs-formateurs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-certifications">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-certifications"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 04</span>
+        <h2>Certifications & attestations</h2>
+        <p>Édition des attestations, certificats professionnels et livrets de compétences.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-certifications"></div>
+      <div id="content-cfs-certifications"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-stages">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-stages"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 05</span>
+        <h2>Stages, alternance & apprentissage</h2>
+        <p>Conventions avec les entreprises partenaires et suivi terrain.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-stages"></div>
+      <div id="content-cfs-stages"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-evaluation">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-evaluation"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 06</span>
+        <h2>Évaluation des compétences</h2>
+        <p>Grilles d'évaluation pratiques, référentiels métiers et jurys de fin de formation.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-evaluation"></div>
+      <div id="content-cfs-evaluation"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-financements">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-financements"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 07</span>
+        <h2>Financements & partenariats</h2>
+        <p>Suivi des financements publics, entreprises et bailleurs de fonds.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-financements"></div>
+      <div id="content-cfs-financements"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-cfs-insertion">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-cfs-insertion"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · CFS · Module 08</span>
+        <h2>Suivi & insertion des apprenants</h2>
+        <p>Placement en emploi, enquêtes d'insertion à 6 et 12 mois.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/cfs')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-cfs-insertion"></div>
+      <div id="content-cfs-insertion"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-autres-ecoles">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-autres-ecoles"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Autres établissements · Module 01</span>
+        <h2>Écoles techniques & professionnelles</h2>
+        <p>Filières industrielles et tertiaires, plateaux techniques et ateliers pratiques.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/autres')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-autres-ecoles"></div>
+      <div id="content-autres-ecoles"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-autres-instituts">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-autres-instituts"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Autres établissements · Module 02</span>
+        <h2>Instituts spécialisés</h2>
+        <p>Santé, informatique, arts, journalisme — cursus courts et diplômants.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/autres')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-autres-instituts"></div>
+      <div id="content-autres-instituts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-autres-grandes-ecoles">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-autres-grandes-ecoles"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Autres établissements · Module 03</span>
+        <h2>Grandes écoles & concours</h2>
+        <p>Préparation aux concours d'entrée, classement des admis et quotas.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/autres')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-autres-grandes-ecoles"></div>
+      <div id="content-autres-grandes-ecoles"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-autres-formation-distance">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-autres-formation-distance"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Autres établissements · Module 04</span>
+        <h2>Formation à distance & e-learning</h2>
+        <p>Plateformes de cours en ligne, classes virtuelles et suivi asynchrone.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/autres')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-autres-formation-distance"></div>
+      <div id="content-autres-formation-distance"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="screen-autres-partenariats">
+  <div class="wrap"><nav class="breadcrumb" id="crumbs-autres-partenariats"></nav>
+    <div class="folder insc-wrap">
+      <div class="detail-head"><div>
+        <span class="idx-badge">Supérieur · Autres établissements · Module 05</span>
+        <h2>Partenariats internationaux</h2>
+        <p>Accords d'échange, double-diplomation et mobilité étudiante.</p>
+      </div><button class="btn-back" onclick="goBack('#/section/superieur/autres')">← Retour</button></div>
+      <div class="insc-letterhead" id="lh-autres-partenariats"></div>
+      <div id="content-autres-partenariats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN CONNEXION / CRÉATION DU COMPTE ADMIN (une page par catégorie) ================= -->
+<section class="screen" id="screen-login">
+  <canvas id="loginCanvas" aria-hidden="true"></canvas>
+  <div class="lg-stage" id="loginRoot"></div>
+</section>
+
+<!-- ================= ÉCRAN CONFIGURATION D'UNE CATÉGORIE ================= -->
+<section class="screen" id="screen-config">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbConfig"></nav>
+    <div id="configRoot"></div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN BIENVENUE (affiché 3 s après « Appliquer ») ================= -->
+<section class="screen" id="screen-bienvenue">
+  <div class="welcome" id="welcomeRoot"></div>
+</section>
+
+<!-- ================= ÉCRAN TABLEAU DE BORD ADMINISTRATEUR ================= -->
+<section class="screen" id="screen-admin">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbAdmin"></nav>
+    <div id="adminRoot"></div>
+  </div>
+</section>
+
+<!-- ================= EDUCLOUD CM · CONSOLE 3D (HTML + Babylon.js) ================= -->
+<section class="screen" id="screen-edu">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbEdu"></nav>
+    <div class="edu-root" id="eduRoot"></div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN ORGANISATION (bâtiments, effectif, équipes, fonctionnalités) ================= -->
+<section class="screen" id="screen-org">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbOrg"></nav>
+    <div id="orgRoot"></div>
+  </div>
+</section>
+
+<!-- ================= ÉCRAN D'UNE FONCTIONNALITÉ AJOUTÉE PAR L'ADMIN ================= -->
+<section class="screen" id="screen-custom">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbCustom"></nav>
+    <div id="customRoot"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <span>GESCOLA — Maquette de plateforme de gestion éducative</span>
+    <span>PRIMAIRE · SECONDAIRE · SUPÉRIEUR</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="src/vendor/babylon.js"></script>
+<script src="src/core/data.js"></script>
+<script src="src/core/utils.js"></script>
+<script src="src/i18n/interface.js"></script>
+<script src="src/i18n/contenu.js"></script>
+<script src="src/i18n/phrases.js"></script>
+<script src="src/i18n/traduction.js"></script>
+<script src="src/core/preferences.js"></script>
+<script src="src/core/crypto.js"></script>
+<script src="src/core/auth.js"></script>
+<script src="src/core/navigation.js"></script>
+<script src="src/shared/etablissement.js"></script>
+<script src="src/shared/eleves.js"></script>
+<script src="src/screens/accueil/accueil.js"></script>
+<script src="src/screens/section/section.js"></script>
+<script src="src/screens/module/module.js"></script>
+<script src="src/screens/feature/feature.js"></script>
+<script src="src/screens/parametres/parametres.js"></script>
+<script src="src/screens/inscription/ocr.js"></script>
+<script src="src/screens/inscription/inscription.js"></script>
+<script src="src/screens/registre/registre.js"></script>
+<script src="src/screens/emploi-temps/emploi-temps.js"></script>
+<script src="src/screens/notes/notes.js"></script>
+<script src="src/screens/communication/communication.js"></script>
+<script src="src/screens/frais/frais.js"></script>
+<script src="src/screens/sante/sante.js"></script>
+<script src="src/screens/presences/presences.js"></script>
+<script src="src/screens/cantine/cantine.js"></script>
+<script src="src/screens/transport/transport.js"></script>
+<script src="src/screens/activites/activites.js"></script>
+<script src="src/screens/bibliotheque/bibliotheque.js"></script>
+<script src="src/screens/enseignants/enseignants.js"></script>
+<script src="src/screens/series/series.js"></script>
+<script src="src/screens/examens/examens.js"></script>
+<script src="src/screens/orientation/orientation.js"></script>
+<script src="src/screens/discipline/discipline.js"></script>
+<script src="src/screens/vie-scolaire/vie-scolaire.js"></script>
+<script src="src/screens/statistiques/statistiques.js"></script>
+<script src="src/screens/universite/universite.js"></script>
+<script src="src/screens/cfs/cfs.js"></script>
+<script src="src/screens/autres/autres.js"></script>
+<script src="src/core/module-routes.js"></script>
+<script src="src/screens/connexion/login-scene.js"></script>
+<script src="src/screens/connexion/connexion.js"></script>
+<script src="src/screens/configuration/identite.js"></script>
+<script src="src/screens/configuration/configuration.js"></script>
+<script src="src/screens/bienvenue/bienvenue.js"></script>
+<script src="src/screens/org/org-store.js"></script>
+<script src="src/screens/org/org.js"></script>
+<script src="src/screens/custom/custom.js"></script>
+<script src="src/screens/admin/admin.js"></script>
+<script src="src/edu/schema-data.js"></script>
+<script src="src/edu/engine-mirror.js"></script>
+<script src="src/edu/sim.js"></script>
+<script src="src/edu/scene.js"></script>
+<script src="src/screens/edu/edu.js"></script>
+<script src="src/core/router.js"></script>
+<script src="src/core/dock.js"></script>
+<script src="src/core/bg3d.js"></script>
+<script src="src/core/main.js"></script>
+<script src="src/core/hud.js"></script>
+
+</body>
+</html>

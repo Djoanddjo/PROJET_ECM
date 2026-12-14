@@ -1,0 +1,47 @@
+<!-- ================= ÉCRAN : DISCIPLINE & PRÉSENCE (Secondaire) ================= -->
+<section class="screen" id="screen-discipline">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbDiscipline"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="discBadge">Secondaire · Module 05</span>
+          <h2>Présences &amp; discipline</h2>
+          <p>Pointage quotidien des absences et retards, justificatifs, et registre des mesures disciplinaires (avertissements, retenues, conseils de discipline).</p>
+        </div>
+        <button class="btn-back" id="backFromDiscipline">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="discClasseSelect">Classe :</label> <select id="discClasseSelect"></select>
+        <label for="discDate">Date :</label> <input type="date" id="discDate">
+      </div>
+
+      <h3 style="margin:20px 0 12px;">Feuille de présence</h3>
+      <ul class="regis-attendance-list" id="discAttendanceList"></ul>
+
+      <h3 style="margin:30px 0 12px;">Mesures disciplinaires</h3>
+      <form id="discSanctionForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field"><label for="discEl">Élève</label><select id="discEl"></select></div>
+            <div class="insc-field"><label for="discType">Mesure</label>
+              <select id="discType">
+                <option value="Avertissement">Avertissement</option>
+                <option value="Retenue">Retenue</option>
+                <option value="Exclusion temporaire">Exclusion temporaire</option>
+                <option value="Conseil de discipline">Conseil de discipline</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="discMotif">Motif</label><input id="discMotif" placeholder="Ex. Retard répété, comportement en classe…"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Enregistrer la mesure</button></div>
+      </form>
+
+      <div id="discSanctionList"></div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<!-- Canevas de fond HUD : ciel, sol réfléchissant, circuits (dessiné par src/core/hud.js) -->
+<canvas id="gescolaHudCircuitBg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand" id="brandHome" tabindex="0" role="button" aria-label="Retour au menu principal">
+      <div class="mark">GES<span>COLA</span></div>
+      <div class="tagline">Système de Gestion Éducative</div>
+    </div>
+    <nav class="hud-nav-pills" aria-label="Accès rapide cycles">
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/primaire'">Primaire</button>
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/secondaire'">Secondaire</button>
+      <button type="button" class="hud-pill" onclick="location.hash='#/section/superieur'">Supérieur</button>
+      <button type="button" class="hud-pill" onclick="document.getElementById('settingsBtn').click()">Configuration</button>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div class="stamp" id="dossierStamp">DOSSIER N° 2026 — ÉTABLISSEMENTS FR/CM</div>
+      <button class="settings-btn" id="logoutBtn" hidden aria-label="Déconnexion"><span class="gear">⏻</span> <span id="logoutLbl">Déconnexion</span></button>
+      <button class="settings-btn" id="settingsBtn" aria-label="Paramètres">
+        <span class="gear">⚙</span> <span id="settingsBtnLabel">Paramètres</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hud-subbar" aria-hidden="true">
+  <div class="hud-tag-left"><span>›</span>PLATEFORME ÉDUCATIVE · ESPACE UNIFIÉ</div>
+  <div class="hud-alert-center" id="hudStatusBanner">SYSTÈME ACTIF · CONNEXION SÉCURISÉE</div>
+</div>

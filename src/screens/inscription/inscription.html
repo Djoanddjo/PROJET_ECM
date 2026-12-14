@@ -1,0 +1,92 @@
+<!--================= ÉCRAN 5 : INSCRIPTION & DOSSIER ÉLÈVE ================= -->
+<!--Écran réutilisable pour le Primaire (acte de naissance + bulletin de l'ancienne
+    classe à partir de CP) et le Secondaire (acte de naissance + copie du diplôme +
+    bulletin de l'ancienne classe à partir de la 5e). Le contenu des zones de dépôt
+    et des listes de classes est généré dynamiquement par JS. -->
+<section class="screen" id="screen-inscription">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbInscription"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="inscBadge"></span>
+          <h2 id="inscTitle"></h2>
+          <p id="inscIntro"></p>
+        </div>
+        <button class="btn-back" id="backFromInscription">← Retour</button>
+      </div>
+
+      <!-- en-tête établissement (logo, nom, site web, contacts) -->
+      <div class="insc-letterhead" id="inscLetterhead"></div>
+
+      <!-- dépôt du dossier : une ou plusieurs pièces justificatives (généré en JS) -->
+      <div id="inscUploads"></div>
+
+      <form id="inscForm" autocomplete="off">
+        <fieldset class="insc-fieldset" id="inscFieldsetAuto" disabled-look="true">
+          <legend>Extrait automatiquement de l'acte de naissance</legend>
+          <p class="insc-auto-note">Champs pré-remplis par lecture automatique de l'acte de naissance déposé — vérifiez et corrigez-les si nécessaire.</p>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="f_nom">Nom de l'élève</label><input id="f_nom" name="nom"></div>
+            <div class="insc-field"><label for="f_prenom">Prénom(s) de l'élève</label><input id="f_prenom" name="prenom"></div>
+            <div class="insc-field"><label for="f_dnaiss">Date de naissance</label><input id="f_dnaiss" name="date_naissance" type="date"></div>
+            <div class="insc-field"><label for="f_lnaiss">Lieu de naissance</label><input id="f_lnaiss" name="lieu_naissance"></div>
+            <div class="insc-field"><label for="f_pere">Nom &amp; prénom du père</label><input id="f_pere" name="pere"></div>
+            <div class="insc-field"><label for="f_mere">Nom &amp; prénom de la mère</label><input id="f_mere" name="mere"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="insc-fieldset" id="inscFieldsetManuel" disabled-look="true">
+          <legend>À compléter par l'élève</legend>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="f_classe">Classe</label>
+              <select id="f_classe" name="classe">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field" id="f_serie_field" style="display:none;"><label for="f_serie">Série (choix de l'élève)</label>
+              <select id="f_serie" name="serie">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field" id="f_options_field" style="display:none;"><label>Options choisies</label>
+              <div id="f_options_choisies" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:6px;"></div>
+            </div>
+            <div class="insc-field"><label for="f_annee">Année scolaire</label>
+              <select id="f_annee" name="annee_scolaire">
+                <option value="">— Choisir —</option>
+                <option>2026-2027</option><option>2027-2028</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="f_sexe">Sexe</label>
+              <select id="f_sexe" name="sexe">
+                <option value="">— Choisir —</option>
+                <option>Masculin</option><option>Féminin</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="f_adresse">Adresse du domicile</label><input id="f_adresse" name="adresse"></div>
+            <div class="insc-field"><label for="f_tel_parent">Contact téléphonique parent</label><input id="f_tel_parent" name="tel_parent" type="tel" placeholder="+237 6XX XX XX XX"></div>
+            <div class="insc-field"><label for="f_email_parent">E-mail parent (optionnel)</label><input id="f_email_parent" name="email_parent" type="email"></div>
+          </div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="inscSubmitBtn">Enregistrer le dossier</button>
+          <button type="button" class="btn ghost" id="inscPrintBtn" disabled>🖨️ Imprimer / Télécharger en PDF</button>
+        </div>
+      </form>
+
+      <!-- aperçu imprimable de la fiche -->
+      <div class="insc-preview" id="inscPreview">
+        <div class="insc-sheet print-area" id="insc-printable">
+          <div class="insc-letterhead" id="inscLetterheadPrint"></div>
+          <h3 style="text-align:center;font-family:var(--font-display);margin:6px 0 20px;" id="inscPreviewTitle">Fiche d'inscription de l'élève</h3>
+          <div id="inscPreviewRows"></div>
+          <div id="inscPreviewDocs" style="margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

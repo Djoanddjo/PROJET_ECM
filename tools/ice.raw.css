@@ -1,0 +1,81 @@
+@keyframes iceScan{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes iceBeam{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes iceDrift{0%{background-position:0 0,0 0,0 0,0 0}100%{background-position:44px 44px,44px 44px,0 0,0 0}}
+/* ---- dock flottant (navigation existante, façon barre mobile de la référence) ---- */
+#iceDock{display:none}
+html body[data-theme] #iceDock{display:flex}
+html body[data-theme] #iceDock[hidden]{display:none}
+#iceDock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(226,244,255,.78));border:1px solid rgba(70,170,255,.45);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 #fff inset,0 24px 50px -16px rgba(10,110,240,.6),0 0 40px -10px rgba(25,200,255,.5);}
+#iceDock a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#4a7fb0;text-decoration:none;transition:.2s;position:relative;}
+#iceDock a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#iceDock a:hover{color:#0b86e0;transform:translateY(-3px);}
+#iceDock a.on{color:#0b86e0;}#iceDock a.on::after{content:"";position:absolute;bottom:2px;width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#19c8ff,#7a6cff);box-shadow:0 0 10px #19c8ff;}
+#iceDock a.orb{width:62px;height:62px;margin:-26px 6px 0;color:#032a5a;background:radial-gradient(circle at 35% 25%,#fff 0,#a8e8ff 35%,#34a8ff 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 10px 26px -6px rgba(25,150,255,.95),0 0 36px 2px rgba(25,200,255,.8),0 -4px 10px rgba(20,110,230,.3) inset;animation:iceOrb 3.2s ease-in-out infinite;}
+#iceDock a.orb svg{width:28px;height:28px;stroke-width:2.4;}#iceDock a.orb.on::after{display:none;}
+@keyframes iceOrb{0%,100%{box-shadow:0 10px 26px -6px rgba(25,150,255,.95),0 0 30px 0 rgba(25,200,255,.7),0 -4px 10px rgba(20,110,230,.3) inset}50%{box-shadow:0 10px 26px -6px rgba(25,150,255,.95),0 0 48px 8px rgba(25,200,255,.95),0 -4px 10px rgba(20,110,230,.3) inset}}
+@media (prefers-reduced-motion:reduce){html body[data-theme]::before,.menu-card::after,.folder::before,#iceDock a.orb{animation:none !important}}
+html body[data-theme] .adm-user,html body[data-theme] .adm-user b{color:#0b2a5b !important;opacity:1 !important}
+html body[data-theme] .adm-meta span,html body[data-theme] .adm-meta{color:#27527f !important;opacity:1 !important}
+
+/* ---- Fond 3D lumineux sous tous les écrans connectés (bg3d.js) ---- */
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;outline:none;pointer-events:none;}
+html:has(body.bg3d-on){background:#dbe8f8 !important;}
+html body.bg3d-on[data-theme]{background:transparent !important;}
+html body.bg3d-on[data-theme]::before{display:none !important;}
+html body.bg3d-on[data-theme] header.top,html body.bg3d-on[data-theme] .screen,html body.bg3d-on[data-theme] footer{position:relative;z-index:1;}
+/* cartes plus opaques et texte contrasté : lisibilité maximale sur le décor */
+html body.bg3d-on[data-theme] .adm-hero,html body.bg3d-on[data-theme] .adm-body,html body.bg3d-on[data-theme] .cfg-page,
+html body.bg3d-on[data-theme] .settings-panel,html body.bg3d-on[data-theme] .welcome-card,html body.bg3d-on[data-theme] .folder,
+html body.bg3d-on[data-theme] .card-block,html body.bg3d-on[data-theme] .feature-list,html body.bg3d-on[data-theme] .edu-card,
+html body.bg3d-on[data-theme] .edu-panel,html body.bg3d-on[data-theme] .edu-root [class*="card"]:not(.edu-stage){
+  background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(238,247,255,.9)) !important;
+  border:1px solid rgba(70,150,235,.38) !important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 14px 30px -18px rgba(20,60,130,.45) !important;
+}
+html body.bg3d-on[data-theme] header.top{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(238,247,255,.9)) !important;border-bottom:2px solid #e2a817 !important;}
+html body.bg3d-on[data-theme] footer{background:rgba(255,255,255,.88) !important;border-top:2px solid #e2a817 !important;}
+html body.bg3d-on[data-theme] .breadcrumb{background:none;padding:0;}
+/* accents dorés : boutons principaux, titres de section, pastilles */
+html body.bg3d-on[data-theme] .btn.primary,html body.bg3d-on[data-theme] .cfg-btn.primary,html body.bg3d-on[data-theme] .edu-root .edu-btn.on,html body.bg3d-on[data-theme] .edu-root button.on{
+  background:linear-gradient(180deg,#ffe74a 0%,#f1c40f 55%,#c99700 100%) !important;color:#1a1300 !important;border:1px solid #c99700 !important;
+  box-shadow:0 8px 18px -6px rgba(180,130,0,.65),inset 0 1px 0 rgba(255,255,255,.6) !important;}
+html body.bg3d-on[data-theme] .adm-body h3,html body.bg3d-on[data-theme] .cfg-step h3,html body.bg3d-on[data-theme] .adm-id h2,html body.bg3d-on[data-theme] .cfg-head h2{color:#0a2a52 !important;text-shadow:0 0 14px rgba(255,205,40,.45);}
+html body.bg3d-on[data-theme] .adm-badge,html body.bg3d-on[data-theme] .cfg-badge{border-color:#e2a817 !important;color:#8a6200 !important;background:linear-gradient(180deg,#fffbe6,#fff0b3) !important;box-shadow:0 0 14px -4px rgba(255,200,40,.7);}
+
+/* ---- Panneau principal : feuille de verre givrée au-dessus du décor 3D (aucune ligne ne traverse le texte) ---- */
+html body.bg3d-on[data-theme] .screen.active > .wrap,
+html body.bg3d-on[data-theme] #screen-home.active .hero > .wrap{
+  position:relative; width:calc(100% - 36px); max-width:1180px; margin:20px auto 120px; padding:30px 32px 34px; box-sizing:border-box;
+  background:linear-gradient(165deg,rgba(255,255,255,.90),rgba(236,246,255,.84)) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5); backdrop-filter:blur(22px) saturate(1.5);
+  border:1.5px solid rgba(226,168,23,.75); border-radius:30px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 0 0 6px rgba(255,214,90,.14),0 30px 70px -26px rgba(15,50,120,.55),0 0 46px -8px rgba(255,205,60,.45);
+}
+html body.bg3d-on[data-theme] .screen.active > .wrap::before,
+html body.bg3d-on[data-theme] #screen-home.active .hero > .wrap::before,
+html body.bg3d-on[data-theme] .screen.active > .wrap::after,
+html body.bg3d-on[data-theme] #screen-home.active .hero > .wrap::after{content:"";position:absolute;width:34px;height:34px;pointer-events:none;border:3px solid #f0b90b;filter:drop-shadow(0 0 6px rgba(255,200,40,.9));}
+html body.bg3d-on[data-theme] .screen.active > .wrap::before,
+html body.bg3d-on[data-theme] #screen-home.active .hero > .wrap::before{left:-3px;top:-3px;border-right:0;border-bottom:0;border-top-left-radius:30px;}
+html body.bg3d-on[data-theme] .screen.active > .wrap::after,
+html body.bg3d-on[data-theme] #screen-home.active .hero > .wrap::after{right:-3px;bottom:-3px;border-left:0;border-top:0;border-bottom-right-radius:30px;}
+/* écrans pleine largeur (console EduCloud) */
+html body.bg3d-on[data-theme] #screen-edu.active > .wrap{max-width:1500px;}
+/* ---- barre supérieure : verre sombre et or, comme la référence ---- */
+html body.bg3d-on[data-theme] header.top{background:linear-gradient(180deg,#3b3730,#25231f) !important;border-bottom:2px solid #e2a817 !important;box-shadow:0 10px 30px -12px rgba(0,0,0,.55),0 0 24px -6px rgba(255,200,40,.45) !important;}
+html body.bg3d-on[data-theme] header.top .mark,html body.bg3d-on[data-theme] header.top .mark span{background:none !important;-webkit-text-fill-color:#f7c928 !important;color:#f7c928 !important;letter-spacing:.32em;text-shadow:0 0 16px rgba(255,200,40,.7);}
+html body.bg3d-on[data-theme] header.top .tagline,html body.bg3d-on[data-theme] header.top .stamp{color:#e9d9a3 !important;border-color:rgba(240,185,11,.5) !important;background:rgba(0,0,0,.25) !important;}
+html body.bg3d-on[data-theme] header.top .settings-btn{background:linear-gradient(180deg,#2d2a25,#14130f) !important;color:#f7c928 !important;border:1px solid #e2a817 !important;box-shadow:0 0 16px -4px rgba(255,200,40,.6) !important;}
+html body.bg3d-on[data-theme] header.top .settings-btn:hover{background:linear-gradient(180deg,#ffe74a,#c99700) !important;color:#1a1300 !important;}
+/* plaques HUD : angles dorés */
+html body.bg3d-on[data-theme] .adm-edu a{position:relative;border:1px solid rgba(240,185,11,.7) !important;box-shadow:0 0 22px -6px rgba(255,200,40,.6),0 14px 26px -14px rgba(0,20,80,.7) !important;}
+html body.bg3d-on[data-theme] .adm-edu a b{color:#ffd54a !important;text-shadow:0 0 12px rgba(255,200,40,.6);}
+html body.bg3d-on[data-theme] .folder{border-color:rgba(240,185,11,.7) !important;}
+html body.bg3d-on[data-theme] #screen-home .hero{padding-top:0 !important;}
+
+/* ---- Image de l'établissement en fond d'écran ---- */
+#wallpaper{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none;}
+#wallpaper::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(200,225,255,.12) 55%,rgba(255,255,255,.22));}
+html body.has-wall[data-theme]{background:transparent !important;}
+html body.has-wall[data-theme] #screen-login{background:transparent !important;}
+html body:has(#screen-login.active) header.top,html body:has(#screen-login.active) footer,html body:has(#screen-login.active) #iceDock{display:none !important;}

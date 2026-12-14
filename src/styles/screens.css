@@ -1,0 +1,8 @@
+/* ============================================================================
+   GESCOLA · Affichage d'un seul écran à la fois (.screen / .active)
+   ============================================================================ */
+
+/* ---------- screens ---------- */
+.screen{display:none;}
+.screen.active{display:block; animation:fadeIn .35s cubic-bezier(.22,.61,.36,1);}
+@keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}

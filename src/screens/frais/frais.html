@@ -1,0 +1,67 @@
+<!-- ================= ÉCRAN 10 : FRAIS DE SCOLARITÉ ================= -->
+<section class="screen" id="screen-frais">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbFrais"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="fraisBadge">Primaire · Module 09</span>
+          <h2>Frais de scolarité</h2>
+          <p>Le parent déclare un dépôt effectué sur le compte de l'établissement. Une fois le paiement validé par le gestionnaire des finances, l'élève est automatiquement admis définitivement dans l'effectif et un reçu est généré.</p>
+        </div>
+        <button class="btn-back" id="backFromFrais">← Retour</button>
+      </div>
+
+      <p class="notes-teacher-tag">⚠️ Démonstration locale : il ne s'agit pas d'une vraie connexion bancaire (aucun système ne peut se connecter réellement à UBA, NFC, CCA sans accord bancaire et infrastructure de paiement dédiés). Le dépôt est ici déclaré par le parent puis vérifié manuellement par le gestionnaire des finances.</p>
+
+      <!-- compte de dépôt -->
+      <div class="frais-account" id="fraisAccountBox"></div>
+
+      <!-- déclaration d'un dépôt -->
+      <h3 style="margin:22px 0 12px;">Déclarer un dépôt de scolarité</h3>
+      <form id="fraisForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="fraisEleve">Élève concerné</label>
+              <select id="fraisEleve"></select>
+            </div>
+            <div class="insc-field"><label for="fraisMontant">Montant déposé (FCFA)</label>
+              <input type="number" id="fraisMontant" min="0" step="500">
+            </div>
+            <div class="insc-field"><label for="fraisDate">Date du dépôt</label>
+              <input type="date" id="fraisDate">
+            </div>
+            <div class="insc-field"><label for="fraisBanque">Banque utilisée</label>
+              <select id="fraisBanque">
+                <option value="">— Choisir —</option>
+                <option>UBA</option><option>NFC Bank</option><option>CCA Bank</option><option>Autre</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="fraisReference">Référence du virement</label>
+              <input type="text" id="fraisReference" placeholder="Ex. TRX-00234">
+            </div>
+            <div class="insc-field full"><label for="fraisPreuve">Preuve de dépôt (photo ou PDF, facultatif)</label>
+              <input type="file" id="fraisPreuve" accept="image/*,.pdf,application/pdf">
+            </div>
+          </div>
+        </fieldset>
+        <div class="insc-actions">
+          <button type="submit" class="btn primary">Déclarer le dépôt</button>
+        </div>
+      </form>
+
+      <!-- validation par le gestionnaire des finances -->
+      <h3 style="margin:30px 0 4px;">Paiements en attente de validation</h3>
+      <p class="notes-teacher-tag">⚠️ Validation réservée au gestionnaire des finances (rôle non authentifié dans cette maquette).</p>
+      <div id="fraisPendingList"></div>
+
+      <!-- historique -->
+      <h3 style="margin:30px 0 12px;">Historique des paiements validés</h3>
+      <div id="fraisValidatedList"></div>
+
+      <div id="fraisReceiptZone" class="print-area"></div>
+
+    </div>
+  </div>
+</section>

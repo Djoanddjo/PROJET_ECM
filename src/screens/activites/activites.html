@@ -1,0 +1,43 @@
+<!-- ================= ÉCRAN 12 : ACTIVITÉS EXTRASCOLAIRES (CLUBS) ================= -->
+<section class="screen" id="screen-activites">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbActivites"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 11</span>
+          <h2>Activités extrascolaires — Clubs</h2>
+          <p>Les clubs sont créés et enregistrés par la direction de l'établissement. Chaque élève s'inscrit gratuitement dans un club de son choix. Un club peut demander une affiliation au compte de frais scolaire pour participer à la vie de l'établissement, contre une cotisation fixée par la direction.</p>
+        </div>
+        <button class="btn-back" id="backFromActivites">← Retour</button>
+      </div>
+
+      <h3 style="margin:0 0 4px;">Créer un club (Direction)</h3>
+      <form id="clubForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field"><label for="clubNom">Nom du club</label><input id="clubNom" placeholder="Ex. Club de lecture"></div>
+            <div class="insc-field"><label for="clubResponsable">Encadrant / responsable</label><input id="clubResponsable" placeholder="Nom de l'enseignant ou encadrant"></div>
+            <div class="insc-field full"><label for="clubDescription">Description de l'activité</label><input id="clubDescription" placeholder="Ex. Lecture, échanges et ateliers d'écriture chaque mercredi"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions">
+          <button type="submit" class="btn primary">Créer le club</button>
+        </div>
+      </form>
+
+      <h3 style="margin:28px 0 12px;">Clubs de l'établissement</h3>
+      <div class="club-grid" id="clubGrid"></div>
+
+      <h3 style="margin:10px 0 12px;">Inscription d'un élève à un club</h3>
+      <p class="notes-teacher-tag">Réservée aux élèves admis (scolarité payée et validée). Inscription gratuite, un seul club à la fois par élève.</p>
+      <div class="regis-toolbar">
+        <label for="clubClasseSelect">Classe :</label> <select id="clubClasseSelect"></select>
+        <label for="clubEleveSelect">Élève :</label> <select id="clubEleveSelect"></select>
+      </div>
+      <div id="clubInscriptionZone"></div>
+
+    </div>
+  </div>
+</section>

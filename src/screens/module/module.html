@@ -1,0 +1,38 @@
+<!-- ================= ÉCRAN 3 : PAGE D'UN MODULE ================= -->
+<section class="screen" id="screen-module">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbModule"></nav>
+    <div class="folder">
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="moduleIdxBadge"></span>
+          <h2 id="moduleTitle"></h2>
+          <p id="moduleDesc"></p>
+        </div>
+        <button class="btn-back" id="backFromModule">← Retour</button>
+      </div>
+
+      <div class="mini-stats" id="moduleMiniStats"></div>
+
+      <div class="detail-grid">
+        <div class="card-block">
+          <h4>Registre — derniers enregistrements</h4>
+          <table class="mock-table" id="moduleTable"></table>
+        </div>
+        <div class="card-block">
+          <div class="feature-list-head">
+            <h4>Fonctionnalités du module</h4>
+            <button class="btn-activate-all" id="activateAllBtn">Activer tout</button>
+          </div>
+          <ul class="feature-list" id="moduleFeatures"></ul>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn primary" data-action="ajouter">+ Ajouter un enregistrement</button>
+        <button class="btn ghost" data-action="exporter">Exporter (PDF / Excel)</button>
+        <button class="btn ghost" data-action="imprimer">Imprimer</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+<!-- ================= ÉCRAN 9 : COMMUNICATION PARENTS ================= -->
+<section class="screen" id="screen-comm">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbComm"></nav>
+    <div class="folder">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="commBadge">Primaire · Module 06</span>
+          <h2>Communication parents</h2>
+          <p>Messagerie interne : texte, images, vidéos, convocations en PDF, envoi à plusieurs destinataires, traduction hors-ligne, et appel audio/vidéo.</p>
+        </div>
+        <button class="btn-back" id="backFromComm">← Retour</button>
+      </div>
+
+      <p class="notes-teacher-tag">⚠️ Démonstration locale : sans serveur, les messages restent dans ce navigateur et ne sont pas réellement transmis à un autre appareil. Les contacts « appareil » ne peuvent pas être lus automatiquement (restriction de sécurité des navigateurs) — la liste ci-dessous provient des parents déjà enregistrés via l'inscription, avec possibilité d'en ajouter manuellement.</p>
+
+      <div class="comm-layout">
+        <!-- Contacts -->
+        <div class="comm-contacts">
+          <h4>Contacts</h4>
+          <ul class="comm-contact-list" id="commContactList"></ul>
+          <div class="comm-add-contact">
+            <input type="text" id="commNewContactName" placeholder="Nom du contact">
+            <input type="text" id="commNewContactInfo" placeholder="Téléphone ou e-mail">
+            <button type="button" class="btn ghost" id="commAddContactBtn" style="font-size:11.5px;padding:7px 10px;">+ Ajouter un contact</button>
+          </div>
+        </div>
+
+        <!-- Composition -->
+        <div>
+          <div class="comm-compose">
+            <div class="comm-translate-row">
+              <label style="font-family:var(--font-mono);font-size:12px;">Modèle :</label>
+              <select id="commTemplate">
+                <option value="">— Message libre —</option>
+                <option value="convocation">Convocation à une réunion</option>
+                <option value="absence">Signalement d'absence</option>
+                <option value="annonce">Annonce générale</option>
+                <option value="urgent">Alerte urgente</option>
+              </select>
+              <label style="font-family:var(--font-mono);font-size:12px;">Langue :</label>
+              <select id="commLangue">
+                <option value="fr">Français</option>
+                <option value="en">Anglais</option>
+                <option value="es">Espagnol</option>
+                <option value="de">Allemand</option>
+                <option value="zh">Chinois</option>
+              </select>
+              <button type="button" class="btn ghost" id="commTranslateBtn" style="font-size:11.5px;padding:7px 12px;">🌐 Traduire le texte</button>
+            </div>
+            <p class="comm-translate-note">Les modèles sont traduits fidèlement (hors-ligne). Pour un texte libre, la traduction est approximative (dictionnaire embarqué, hors-ligne) — à relire avant envoi.</p>
+
+            <textarea id="commMessageBody" placeholder="Écrivez votre message…"></textarea>
+
+            <div class="comm-attach-row">
+              <label>🖼️ Image<input type="file" id="commAttachImage" accept="image/*" multiple></label>
+              <label>🎬 Vidéo<input type="file" id="commAttachVideo" accept="video/*" multiple></label>
+              <label>📄 Convocation (PDF)<input type="file" id="commAttachPdf" accept=".pdf,application/pdf" multiple></label>
+            </div>
+            <div class="comm-attach-list" id="commAttachList"></div>
+
+            <div class="insc-actions">
+              <button type="button" class="btn primary" id="commSendBtn">Envoyer aux destinataires sélectionnés</button>
+            </div>
+          </div>
+
+          <div class="comm-thread" id="commThread"></div>
+
+          <!-- Appel audio / vidéo -->
+          <div class="comm-call-panel">
+            <h4>📞 Appel audio / vidéo</h4>
+            <p class="comm-call-note">Appel individuel réel (WebRTC), fonctionnel avec une connexion internet. Sans serveur de signalisation, l'échange du code de connexion se fait manuellement (copier / coller) entre les deux personnes.</p>
+
+            <div class="comm-call-videos">
+              <video id="commLocalVideo" autoplay muted playsinline></video>
+              <video id="commRemoteVideo" autoplay playsinline></video>
+            </div>
+
+            <div class="comm-call-actions">
+              <button type="button" class="btn ghost" id="commCallAudioBtn">🎙️ Démarrer (audio)</button>
+              <button type="button" class="btn ghost" id="commCallVideoBtn">🎥 Démarrer (audio + vidéo)</button>
+              <button type="button" class="btn ghost" id="commCallJoinBtn">Rejoindre un appel</button>
+              <button type="button" class="btn ghost" id="commCallHangupBtn" disabled>Raccrocher</button>
+            </div>
+
+            <div class="comm-call-code" id="commCallCodeZone" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<!-- ================= ÉCRAN : VIE SCOLAIRE (Secondaire) ================= -->
+<section class="screen" id="screen-vie">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbVie"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="vieBadge">Secondaire · Module 10</span>
+          <h2>Vie scolaire</h2>
+          <p>Clubs, associations et événements sportifs &amp; culturels de l'établissement. Les élèves admis peuvent rejoindre un club et s'inscrire aux événements.</p>
+        </div>
+        <button class="btn-back" id="backFromVie">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="vieLetterhead"></div>
+
+      <h3 style="margin:10px 0 12px;">Clubs &amp; associations</h3>
+      <form id="vieClubForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="vieClubNom">Nom du club</label><input id="vieClubNom" placeholder="Ex. Club scientifique, Chorale…"></div>
+            <div class="insc-field"><label for="vieClubResp">Responsable</label><input id="vieClubResp" placeholder="Ex. M. Atangana"></div>
+            <div class="insc-field"><label for="vieClubJour">Jour de réunion</label><input id="vieClubJour" placeholder="Ex. Mercredi"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Ajouter le club</button></div>
+      </form>
+      <div id="vieClubList"></div>
+
+      <h3 style="margin:30px 0 12px;">Événements à venir</h3>
+      <form id="vieEventForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="vieEventNom">Intitulé de l'événement</label><input id="vieEventNom" placeholder="Ex. Tournoi inter-classes"></div>
+            <div class="insc-field"><label for="vieEventDate">Date</label><input type="date" id="vieEventDate"></div>
+            <div class="insc-field"><label for="vieEventLieu">Lieu</label><input id="vieEventLieu" placeholder="Ex. Cour de récréation"></div>
+          </div>
+        </fieldset>
+        <div class="insc-actions"><button type="submit" class="btn primary">Ajouter l'événement</button></div>
+      </form>
+      <div id="vieEventList"></div>
+
+    </div>
+  </div>
+</section>

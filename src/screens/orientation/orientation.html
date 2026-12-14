@@ -1,0 +1,55 @@
+<!-- ================= ÉCRAN : ORIENTATION SCOLAIRE ================= -->
+<section class="screen" id="screen-orientation">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbOrientation"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="orBadge">Secondaire · Module 07</span>
+          <h2>Orientation scolaire</h2>
+          <p>Conseils de classe, avis d'orientation et accompagnement de l'élève. Enregistrez la décision d'orientation proposée par le conseil de classe, et suivez les vœux des élèves.</p>
+        </div>
+        <button class="btn-back" id="backFromOrientation">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="orLetterhead"></div>
+
+      <form id="orForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <legend>Avis d'orientation du conseil de classe</legend>
+          <div class="insc-grid">
+            <div class="insc-field full"><label for="or_eleve">Nom de l'élève</label><input id="or_eleve" name="eleve" placeholder="Ex. Jean Mbarga"></div>
+            <div class="insc-field"><label for="or_classe">Classe actuelle</label><input id="or_classe" name="classe_actuelle" placeholder="Ex. 3e"></div>
+            <div class="insc-field"><label for="or_decision">Décision proposée</label>
+              <select id="or_decision" name="decision">
+                <option value="">— Choisir —</option>
+                <option>Maintien dans la classe / série</option>
+                <option>Redoublement</option>
+                <option>Orientation vers une autre série</option>
+                <option>Passage en classe supérieure</option>
+                <option>Avis favorable au passage</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="or_serie">Série / filière visée (si applicable)</label>
+              <select id="or_serie" name="serie">
+                <option value="">— Choisir —</option>
+              </select>
+            </div>
+            <div class="insc-field full"><label for="or_avis">Avis &amp; recommandations du conseil</label><textarea id="or_avis" name="avis" rows="3" placeholder="Observations, motivations, accompagnement proposé…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="orSubmitBtn">Enregistrer l'avis d'orientation</button>
+        </div>
+      </form>
+
+      <div class="insc-preview show" id="orList">
+        <h3 style="margin:10px 0 12px;">Avis d'orientation enregistrés</h3>
+        <div id="orListContent"></div>
+      </div>
+
+    </div>
+  </div>
+</section>

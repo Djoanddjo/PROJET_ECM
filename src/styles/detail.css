@@ -1,0 +1,105 @@
+/* ============================================================================
+   GESCOLA · Pages de détail : .detail-head, .detail-grid, .card-block, .feature-list
+   ============================================================================ */
+
+/* ---------- module detail page ---------- */
+.detail-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+.detail-head .idx-badge{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  margin-bottom:10px;
+  display:block;
+}
+.detail-head h2{
+  font-family:var(--font-display);
+  font-size:30px;
+  font-weight:700;
+  margin:0 0 10px;
+  max-width:560px;
+}
+.detail-head p{
+  margin:0;
+  max-width:600px;
+  color:#3a362b;
+  font-size:14.5px;
+  line-height:1.6;
+}
+
+.detail-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:26px;
+  align-items:start;
+}
+@media (max-width:860px){.detail-grid{grid-template-columns:1fr;}}
+
+.card-block{
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+  padding:22px;
+}
+.card-block h4{
+  font-family:var(--font-mono);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--ink-soft);
+  margin:0 0 16px;
+}
+.feature-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.feature-list li{
+  display:flex; gap:10px; align-items:flex-start;
+  font-size:14px; line-height:1.5;
+  cursor:pointer; user-select:none;
+  padding:6px 8px; margin:0 -8px;
+  border-radius:7px;
+  border:1px solid transparent;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+  color:var(--ink-soft);
+}
+.feature-list li:hover{background:var(--paper-2); border-color:var(--line);}
+.feature-list li::before{
+  content:"○";
+  font-family:var(--font-mono);
+  color:var(--ink-soft);
+  font-weight:600;
+  flex:none;
+}
+.feature-list li.active{color:var(--ink); border-color:var(--line); background:var(--paper-2);}
+.feature-list li.active::before{
+  content:"✓";
+  color:var(--gold);
+}
+.feature-list-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
+.feature-list-head h4{margin:0;}
+.btn-activate-all{
+  font-family:var(--font-mono);
+  font-size:11px;
+  padding:6px 12px;
+  border-radius:20px;
+  cursor:pointer;
+  border:1.5px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  transition:background .15s ease, color .15s ease;
+  white-space:nowrap;
+}
+.btn-activate-all:hover{background:var(--ink); color:var(--paper);}
+.btn-activate-all[disabled]{
+  cursor:default;
+  border-color:var(--line);
+  color:var(--ink-soft);
+  background:var(--paper-2);
+}
+.btn-activate-all[disabled]:hover{background:var(--paper-2); color:var(--ink-soft);}

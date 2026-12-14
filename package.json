@@ -1,0 +1,13 @@
+{
+  "name": "EduCLoud_CM",
+  "version": "4.0.0",
+  "private": true,
+  "description": "GESCOLA — plateforme de gestion scolaire (maquette HTML/CSS/JS sans dépendance)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "bundle": "node build.mjs --bundle",
+    "watch": "node build.mjs --watch",
+    "check": "node build.mjs --check"
+  }
+}

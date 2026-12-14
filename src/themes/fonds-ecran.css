@@ -1,0 +1,118 @@
+/* ============================================================================
+   GESCOLA · Thèmes de fond d'écran (body[data-theme=…])
+   ============================================================================ */
+
+/* =====================================================================
+   THÈMES DE FOND D'ÉCRAN (appliqués sur <body data-theme="...">)
+   ===================================================================== */
+
+/* --- Thème : Blanc + Or --- */
+body[data-theme="blanc-or"]{
+  --gloss-text:#26210f; --gloss-text-soft:#7a6a3c; --gloss-line:rgba(120,90,20,0.22);
+  --gloss-gold:#b8860b;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(255,215,106,0.35), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(255,235,180,0.5), transparent 58%),
+    linear-gradient(160deg, #ffffff 0%, #fff9e8 55%, #fef3d0 100%) !important;
+}
+body[data-theme="blanc-or"] header.top{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,249,232,0.75)) !important;
+}
+body[data-theme="blanc-or"] .brand .mark{color:#26210f; text-shadow:0 2px 10px rgba(184,134,11,0.3);}
+body[data-theme="blanc-or"] .stamp,
+body[data-theme="blanc-or"] .settings-btn{color:#5c4d1e; background:rgba(184,134,11,0.08);}
+body[data-theme="blanc-or"] .hero h1{color:#26210f; text-shadow:0 4px 20px rgba(184,134,11,0.18);}
+body[data-theme="blanc-or"] .folder,
+body[data-theme="blanc-or"] .settings-panel{
+  background:linear-gradient(160deg, rgba(255,255,255,0.85), rgba(255,249,232,0.7)) !important;
+}
+body[data-theme="blanc-or"] .lang-opt,
+body[data-theme="blanc-or"] .theme-opt{background:rgba(255,255,255,0.6);}
+
+/* --- Thème : Blanc + Bleu-ciel --- */
+body[data-theme="blanc-bleu"]{
+  --gloss-text:#0f2436; --gloss-text-soft:#4a6d88; --gloss-line:rgba(30,90,140,0.2);
+  --gloss-gold:#2b83c9;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(127,211,255,0.5), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(180,225,255,0.55), transparent 58%),
+    linear-gradient(160deg, #ffffff 0%, #eef8ff 55%, #dcefff 100%) !important;
+}
+body[data-theme="blanc-bleu"] header.top{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(238,248,255,0.75)) !important;
+}
+body[data-theme="blanc-bleu"] .brand .mark{color:#0f2436; text-shadow:0 2px 10px rgba(43,131,201,0.3);}
+body[data-theme="blanc-bleu"] .brand .mark span{color:#2b83c9; text-shadow:0 2px 12px rgba(43,131,201,0.5);}
+body[data-theme="blanc-bleu"] .stamp,
+body[data-theme="blanc-bleu"] .settings-btn{color:#2b5876; background:rgba(43,131,201,0.08);}
+body[data-theme="blanc-bleu"] .hero h1{color:#0f2436; text-shadow:0 4px 20px rgba(43,131,201,0.18);}
+ body[data-theme="blanc-bleu"] .folder,
+body[data-theme="blanc-bleu"] .settings-panel{
+  background:linear-gradient(160deg, rgba(255,255,255,0.85), rgba(238,248,255,0.7)) !important;
+}
+body[data-theme="blanc-bleu"] .lang-opt,
+body[data-theme="blanc-bleu"] .theme-opt{background:rgba(141, 45, 45, 0.6);}
+
+/* --- Thème : Noir + Or (par défaut sombre doré) --- */
+body[data-theme="noir-or"]{
+  --gloss-text:#f7ecd0; --gloss-text-soft:#c9b481; --gloss-line:rgba(255,215,106,0.22);
+  --gloss-gold:#ffd76a;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(255,215,106,0.22), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(255,190,60,0.14), transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(255,215,106,0.12), transparent 60%),
+    linear-gradient(160deg, #000000 0%, #0d0b06 45%, #17130a 100%) !important;
+}
+body[data-theme="noir-or"] header.top{
+  background:linear-gradient(180deg, rgba(20,16,6,0.9), rgba(0,0,0,0.75)) !important;
+}
+body[data-theme="noir-or"] .brand .mark span{color:#ffd76a; text-shadow:0 2px 16px rgba(255,215,106,0.8);}
+body[data-theme="noir-or"] .hero h1{color:#f7ecd0; text-shadow:0 4px 24px rgba(255,215,106,0.3);}
+
+/* --- Thème : Vert + Or --- */
+body[data-theme="vert-or"]{
+  --gloss-text:#eafff0; --gloss-text-soft:#a9d8ba; --gloss-line:rgba(255,215,106,0.2);
+  --gloss-gold:#ffd76a;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(255,215,106,0.2), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(63,208,122,0.28), transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(255,215,106,0.14), transparent 60%),
+    linear-gradient(160deg, #06180d 0%, #0c2a17 45%, #123a1f 100%) !important;
+}
+body[data-theme="vert-or"] header.top{
+  background:linear-gradient(180deg, rgba(12,42,23,0.9), rgba(6,24,13,0.75)) !important;
+}
+body[data-theme="vert-or"] .brand .mark span{color:#ffd76a; text-shadow:0 2px 16px rgba(255,215,106,0.7);}
+body[data-theme="vert-or"] .hero h1{color:#eafff0; text-shadow:0 4px 24px rgba(63,208,122,0.35);}
+
+/* --- Thème : Violet + Argent --- */
+body[data-theme="violet-argent"]{
+  --gloss-text:#f3f1ff; --gloss-text-soft:#c3bce0; --gloss-line:rgba(215,219,230,0.22);
+  --gloss-gold:#d7dbe6;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(215,219,230,0.22), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(140,90,220,0.3), transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(190,160,255,0.16), transparent 60%),
+    linear-gradient(160deg, #140a2b 0%, #241246 45%, #3b2170 100%) !important;
+}
+body[data-theme="violet-argent"] header.top{
+  background:linear-gradient(180deg, rgba(36,18,70,0.9), rgba(20,10,43,0.75)) !important;
+}
+body[data-theme="violet-argent"] .brand .mark span{color:#d7dbe6; text-shadow:0 2px 16px rgba(215,219,230,0.7);}
+body[data-theme="violet-argent"] .hero h1{color:#f3f1ff; text-shadow:0 4px 24px rgba(140,90,220,0.4);}
+
+/* --- Thème : Marine + Cuivre --- */
+body[data-theme="marine-cuivre"]{
+  --gloss-text:#fdeede; --gloss-text-soft:#d7b79a; --gloss-line:rgba(200,121,74,0.24);
+  --gloss-gold:#e0965f;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(200,121,74,0.24), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(40,90,150,0.3), transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(224,150,95,0.16), transparent 60%),
+    linear-gradient(160deg, #05101d 0%, #0a1a2e 45%, #0c2036 100%) !important;
+}
+body[data-theme="marine-cuivre"] header.top{
+  background:linear-gradient(180deg, rgba(10,26,46,0.9), rgba(5,16,29,0.75)) !important;
+}
+body[data-theme="marine-cuivre"] .brand .mark span{color:#e0965f; text-shadow:0 2px 16px rgba(224,150,95,0.7);}
+body[data-theme="marine-cuivre"] .hero h1{color:#fdeede; text-shadow:0 4px 24px rgba(40,90,150,0.4);}

@@ -1,0 +1,22 @@
+/* ============================================================================
+   GESCOLA · Gestion des enseignants (Secondaire)
+   ============================================================================ */
+
+ /* ============ GESTION DES ENSEIGNANTS (Secondaire) ============ */
+ .ens-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-bottom:8px;}
+ .ens-card{border:1.5px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--paper-2);}
+ .ens-card h4{margin:0 0 4px; font-family:var(--font-display); font-size:18px;}
+ .ens-card .ens-meta{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px;}
+ .ens-mats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+ .ens-mat-chip{font-family:var(--font-mono); font-size:11px; padding:3px 10px; border-radius:14px; background:var(--secondaire-tint); color:var(--secondaire-dark); border:1px solid var(--secondaire);}
+ .ens-mat-chip.empty{background:var(--paper); border:1.5px dashed var(--line); color:var(--ink-soft);}
+ .ens-sched{margin-top:12px; border-top:1px dotted var(--line); padding-top:10px;}
+ .ens-sched-item{display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:12.5px; padding:5px 0; border-bottom:1px dashed var(--line);}
+ .ens-sched-item .ens-jour{font-weight:600; min-width:74px;}
+ .ens-sched-item .ens-cren{font-family:var(--font-mono); color:var(--secondaire-dark);}
+ .ens-sched-empty{font-size:12.5px; color:var(--ink-soft);}
+ .ens-matiere-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); margin-bottom:8px;}
+ .ens-matiere-row .ens-matiere-name{font-weight:600; font-size:14px;}
+ .ens-report-line{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:13.5px;}
+ .ens-report-line span:first-child{color:var(--ink-soft); font-family:var(--font-mono); font-size:12px;}
+ .ens-stat-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px;}

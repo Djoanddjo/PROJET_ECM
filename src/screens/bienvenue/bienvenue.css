@@ -1,0 +1,21 @@
+/* ============================================================================
+   GESCOLA · Page de bienvenue (couleurs = variables --etab-1/2/3 de l'établissement)
+   ============================================================================ */
+.welcome{
+  min-height:calc(100vh - 130px); display:flex; align-items:center; justify-content:center; padding:36px 16px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in srgb, var(--etab-3, #3aa0ff) 28%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--etab-1, #1b2742), color-mix(in srgb, var(--etab-1, #1b2742) 55%, #000));
+  color:#fff;
+}
+.welcome-card{display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; width:min(820px, 100%); animation:welcomeIn .7s ease both;}
+.welcome-logo{height:84px; max-width:240px; object-fit:contain; filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));}
+.welcome-name{margin:0; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--etab-2, #c9a24b); font-weight:600;}
+.welcome-photo{width:100%; height:min(42vh, 440px); object-fit:cover; border-radius:22px; border:3px solid var(--etab-2, #c9a24b); box-shadow:0 24px 60px -18px rgba(0,0,0,.65);}
+.welcome-photo-empty{display:flex; box-sizing:border-box; align-items:center; justify-content:center; font-size:72px; background:rgba(255,255,255,.08);}
+.welcome-msg{margin:6px 0 0; font-family:var(--font-display, inherit); font-size:clamp(26px, 4.2vw, 42px); line-height:1.15; text-shadow:0 4px 24px rgba(0,0,0,.4);}
+.welcome-bar{width:min(320px, 80%); height:5px; border-radius:99px; background:rgba(255,255,255,.18); overflow:hidden;}
+.welcome-bar i{display:block; height:100%; width:0; background:var(--etab-2, #c9a24b); animation:welcomeBar linear forwards;}
+.welcome-sub{margin:0; font-size:12.5px; color:rgba(255,255,255,.7);}
+@keyframes welcomeBar{to{width:100%;}}
+@keyframes welcomeIn{from{opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:none;}}

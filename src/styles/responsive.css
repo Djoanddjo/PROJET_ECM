@@ -1,0 +1,12 @@
+/* ============================================================================
+   GESCOLA · Adaptations mobile de l'accueil et des dossiers
+   ============================================================================ */
+
+@media (max-width:900px){
+  .menu-grid{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .folder{padding:22px;}
+  .hero{padding:48px 0 16px;}
+  .menu-card{min-height:220px; padding:28px 24px 24px;}
+}

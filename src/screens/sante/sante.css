@@ -1,0 +1,17 @@
+/* ============================================================================
+   GESCOLA · Santé scolaire
+   ============================================================================ */
+
+/* ============ SANTÉ SCOLAIRE ============ */
+.sante-carnet-view{
+  border:1.5px solid var(--gold); border-radius:12px; padding:16px 18px; background:var(--primaire-tint); margin-bottom:16px;
+}
+.sante-carnet-view .insc-sheet-row span:first-child{color:var(--ink);}
+.sante-suivi-item{
+  border:1.5px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:var(--paper);
+}
+.sante-suivi-meta{font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); margin-bottom:6px;}
+.sante-etat-chip{display:inline-block; font-family:var(--font-mono); font-size:10.5px; padding:3px 10px; border-radius:12px;}
+.sante-etat-chip.bon{background:var(--primaire-tint); color:var(--primaire-dark);}
+.sante-etat-chip.surveiller{background:#F3E4C6; color:#7A5A17;}
+.sante-etat-chip.preoccupant{background:#F3DCD6; color:var(--primaire-dark);}

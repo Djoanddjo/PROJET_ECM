@@ -1,0 +1,278 @@
+/* ============================================================================
+   GESCOLA · Thème 3D brillant : surcouche verre / relief / lumière
+   ============================================================================ */
+
+/* =====================================================================
+   THÈME 3D BRILLANT  —  surcouche glossy / relief / lumière
+   ===================================================================== */
+:root{
+  --gloss-bg-1:#0d1424;
+  --gloss-bg-2:#141d33;
+  --gloss-bg-3:#1b2742;
+  --gloss-text:#eef3ff;
+  --gloss-text-soft:#a9b6d4;
+  --gloss-line:rgba(255,255,255,0.12);
+  --gloss-primaire:#ff6a55;
+  --gloss-secondaire:#3aa0ff;
+  --gloss-superieur:#3fd07a;
+  --gloss-gold:#ffd76a;
+}
+
+/* --- fond profond, lumineux et animé --- */
+body{
+  background:
+    radial-gradient(ellipse 70% 55% at 15% -10%, rgba(58,160,255,0.28), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 0%, rgba(255,106,85,0.22), transparent 58%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(63,208,122,0.18), transparent 60%),
+    linear-gradient(160deg, var(--gloss-bg-1) 0%, var(--gloss-bg-2) 45%, var(--gloss-bg-3) 100%) !important;
+  background-attachment: fixed !important;
+  color:var(--gloss-text) !important;
+  perspective: 1600px;
+}
+body::before{
+  content:"";
+  position:fixed; inset:-20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.06), transparent 12%),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05), transparent 14%),
+    radial-gradient(circle at 40% 80%, rgba(255,215,106,0.06), transparent 12%);
+  pointer-events:none; z-index:0;
+  animation: glossFloat 18s ease-in-out infinite alternate;
+}
+@keyframes glossFloat{
+  from{transform:translate3d(0,0,0) scale(1);}
+  to{transform:translate3d(0,-20px,0) scale(1.05);}
+}
+.wrap{position:relative; z-index:1;}
+
+/* --- header brillant en verre --- */
+header.top{
+  background:linear-gradient(180deg, rgba(20,29,51,0.85), rgba(13,20,36,0.7)) !important;
+  border-bottom:1px solid var(--gloss-line) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:0 8px 30px -12px rgba(0,0,0,0.7);
+}
+.brand .mark{
+  color:var(--gloss-text);
+  text-shadow:0 2px 10px rgba(58,160,255,0.4);
+}
+.brand .mark span{
+  color:var(--gloss-gold);
+  text-shadow:0 2px 14px rgba(255,215,106,0.6);
+}
+.brand .tagline{color:var(--gloss-text-soft);}
+.stamp{
+  color:var(--gloss-text-soft);
+  border:1px solid var(--gloss-line);
+  background:rgba(255,255,255,0.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+/* --- textes hero lumineux --- */
+.hero .eyebrow{
+  color:var(--gloss-text-soft);
+  border:1px solid var(--gloss-line);
+  background:rgba(255,255,255,0.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 18px -10px rgba(0,0,0,0.6);
+}
+.hero h1{
+  color:var(--gloss-text);
+  text-shadow:0 4px 26px rgba(58,160,255,0.28);
+}
+.hero p.lede{color:var(--gloss-text-soft);}
+
+/* --- CARTES MENU : relief 3D + verre brillant --- */
+.menu-grid{transform-style:preserve-3d;}
+.menu-card{
+  border:1px solid var(--gloss-line) !important;
+  border-radius:24px !important;
+  color:#fff !important;
+  transform-style:preserve-3d;
+  transform: perspective(900px) rotateX(6deg);
+  transition:transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.65),
+    0 10px 22px -12px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -20px 40px -20px rgba(0,0,0,0.55);
+  will-change:transform;
+}
+/* dégradés glossy par niveau */
+.menu-card.primaire{
+  background:linear-gradient(150deg,#ff8a6f 0%, var(--gloss-primaire) 40%, #c73a2c 100%) !important;
+}
+.menu-card.secondaire{
+  background:linear-gradient(150deg,#66c0ff 0%, var(--gloss-secondaire) 40%, #1c5fb0 100%) !important;
+}
+.menu-card.superieur{
+  background:linear-gradient(150deg,#63e79c 0%, var(--gloss-superieur) 40%, #1f8a4d 100%) !important;
+}
+/* reflet brillant qui balaie la carte */
+.menu-card::before{
+  content:"";
+  position:absolute; top:0; left:-60%;
+  width:55%; height:100%;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform:skewX(-18deg);
+  transition:left .6s ease;
+  pointer-events:none; z-index:2;
+}
+/* halo lumineux supérieur (glossy dome) + suit le curseur */
+.menu-card::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:24px;
+  background:
+    radial-gradient(circle 220px at var(--mx,50%) var(--my,0%), rgba(255,255,255,0.45), transparent 60%),
+    radial-gradient(ellipse 120% 70% at 50% -30%, rgba(255,255,255,0.35), transparent 60%);
+  pointer-events:none; z-index:1;
+  transition:background .08s linear;
+}
+.menu-card > *{position:relative; z-index:3;}
+.menu-card:hover, .menu-card:focus-visible{
+  transform: perspective(900px) rotateX(0deg) translateY(-10px) scale(1.03) !important;
+  box-shadow:
+    0 45px 80px -22px rgba(0,0,0,0.75),
+    0 0 40px -6px rgba(255,255,255,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    inset 0 -24px 46px -22px rgba(0,0,0,0.6) !important;
+}
+.menu-card:hover::before{left:120%;}
+.menu-card h2{text-shadow:0 3px 14px rgba(0,0,0,0.35);}
+.menu-card .count{
+  border:1px solid rgba(255,255,255,0.5);
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* --- classeurs, dossiers & panneaux en verre --- */
+.folder{
+  border:1px solid var(--gloss-line) !important;
+  border-radius:20px !important;
+  background:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)) !important;
+  backdrop-filter:blur(16px) saturate(130%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  box-shadow:0 30px 70px -28px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.folder-head h2, .detail-head h2, .folder-head p, .detail-head p{color:var(--gloss-text);}
+.folder-head p, .detail-head p{color:var(--gloss-text-soft);}
+.accent-bar{box-shadow:0 0 18px 0 currentColor;}
+
+/* breadcrumb clair */
+.breadcrumb{color:var(--gloss-text-soft);}
+.breadcrumb .crumb.current{color:var(--gloss-text);}
+.breadcrumb .crumb:hover{background:rgba(255,255,255,0.08); color:var(--gloss-text);}
+
+/* --- stats en relief --- */
+.stat, .mini-stat, .biblio-stat-box{
+  border:1px solid var(--gloss-line) !important;
+  border-radius:14px !important;
+  background:linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)) !important;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.2) !important;
+  color:var(--gloss-text) !important;
+}
+.stat .val, .mini-stat .val, .biblio-stat-box .biblio-num{
+  color:var(--gloss-text) !important;
+  text-shadow:0 2px 12px rgba(58,160,255,0.35);
+}
+.stat .lbl, .mini-stat .lbl, .biblio-stat-box .biblio-lbl{color:var(--gloss-text-soft) !important;}
+
+/* --- modules & sous-choix en verre brillant --- */
+.module, .subchoice-card, .doc-card, .club-card, .ens-card, .ser-card, .biblio-card, .card-block,
+.regis-eleve-item, .notes-list li, .frais-account, .frais-payment-item, .comm-contacts,
+.comm-compose, .comm-msg, .comm-call-panel, .insc-letterhead, .insc-fieldset, .insc-sheet,
+.bulletin-card, .sante-suivi-item, .notes-history-item, .biblio-presentiel, .ens-matiere-row,
+.ser-classe, .frais-eleve-list li{
+  border:1px solid var(--gloss-line) !important;
+  border-radius:14px !important;
+  background:linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025)) !important;
+  color:var(--gloss-text) !important;
+  box-shadow:0 16px 34px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.16) !important;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.module:hover, .subchoice-card:hover, .subchoice-card:focus-visible, .module:focus-visible{
+  transform:translateY(-6px) scale(1.015) !important;
+  box-shadow:0 26px 48px -20px rgba(0,0,0,0.8), 0 0 24px -8px rgba(63,208,122,0.45), inset 0 1px 0 rgba(255,255,255,0.25) !important;
+  border-color:rgba(255,255,255,0.28) !important;
+}
+.module h3, .subchoice-card h3, .card-block h4, .doc-card h4, .club-card h4,
+.ens-card h4, .ser-card h4, .biblio-card h4, .insc-etab h2, .bulletin-title{color:var(--gloss-text) !important;}
+.module p, .module .idx, .module .open, .subchoice-card .meta{color:var(--gloss-text-soft) !important;}
+.module .module-icon--meal{color:#E58A2B;}
+.module .module-icon--bus{color:#4F8EDC;}
+.module .module-icon--health{color:#E05A72;}
+.module .module-icon--book{color:#8D72D9;}
+.module .module-icon--grade{color:#D5A327;}
+.module .module-icon--calendar{color:#45A77B;}
+.module .module-icon--message{color:#3E9CB7;}
+.module .module-icon--coins{color:#C78B19;}
+.module .module-icon--users{color:#5B83C8;}
+.module .module-icon--award{color:#D45D8A;}
+.module .module-icon--briefcase{color:#A16BC6;}
+.module .module-icon--chart{color:#349A88;}
+.module .module-icon--scales{color:#6C86C6;}
+.module .module-icon--activity{color:#D9784E;}
+.module .module-icon--research{color:#4E91AE;}
+.module .module-icon--globe{color:#2F9A96;}
+.module .module-icon--school{color:#C79536;}
+.module .module-icon--file{color:#5E9C54;}
+.module .module-icon--building{color:#567EAE;}
+.module .module-icon--default{color:#9A8B68;}
+
+/* --- champs de formulaire sombres/lisibles --- */
+.insc-field input, .insc-field select, .comm-compose textarea, .biblio-searchbar input,
+.biblio-searchbar select, .regis-toolbar select, .notes-list li input, .comm-add-contact input,
+.regis-eleve-item input[type=text]{
+  background:rgba(255,255,255,0.06) !important;
+  color:var(--gloss-text) !important;
+  border:1px solid var(--gloss-line) !important;
+  border-radius:10px !important;
+}
+.insc-field label, .regis-toolbar label{color:var(--gloss-text-soft) !important;}
+
+/* --- boutons brillants en relief --- */
+.btn, .btn-back, .btn-activate-all, .biblio-subnav button, .insc-upload-label,
+.doc-card label.doc-upload-label, .comm-attach-row label{
+  border:1px solid var(--gloss-line) !important;
+  border-radius:12px !important;
+  color:var(--gloss-text) !important;
+  background:linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05)) !important;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn:hover, .btn-back:hover, .btn-activate-all:hover, .biblio-subnav button:hover,
+.insc-upload-label:hover, .doc-card label.doc-upload-label:hover, .comm-attach-row label:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.15);
+  box-shadow:0 16px 30px -12px rgba(0,0,0,0.8), 0 0 18px -6px rgba(58,160,255,0.5), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+  color:var(--gloss-text) !important;
+}
+.btn.primary{
+  background:linear-gradient(150deg,#66c0ff, var(--gloss-secondaire) 55%, #1c5fb0) !important;
+  border-color:rgba(255,255,255,0.3) !important;
+  box-shadow:0 14px 30px -12px rgba(58,160,255,0.7), inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+.biblio-subnav button.active{
+  background:linear-gradient(150deg,#ff8a6f, var(--gloss-primaire) 60%, #c73a2c) !important;
+  border-color:rgba(255,255,255,0.35) !important;
+  color:#fff !important;
+  box-shadow:0 14px 28px -12px rgba(255,106,85,0.7), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+}
+
+/* tables lisibles */
+.mock-table td, .bulletin-table td, table.bulletin-table td{color:var(--gloss-text) !important; border-color:var(--gloss-line) !important;}
+.mock-table th, .bulletin-table th, table.bulletin-table th{color:var(--gloss-text-soft) !important; border-color:rgba(255,255,255,0.25) !important;}
+
+/* footer */
+footer{border-top:1px solid var(--gloss-line) !important; color:var(--gloss-text-soft) !important;}
+
+/* divers textes récupérés */
+.folder-head, .detail-head, .card-block, .insc-auto-note, .doc-card .doc-sub,
+.notes-teacher-tag, .comm-call-note, .comm-translate-note{color:var(--gloss-text-soft);}
+
+@media (max-width:640px){
+  .menu-card{transform:none;}
+  .menu-card:hover{transform:translateY(-6px) scale(1.02) !important;}
+}

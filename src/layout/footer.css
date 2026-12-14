@@ -1,0 +1,13 @@
+/* ============================================================================
+   GESCOLA · Pied de page
+   ============================================================================ */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:24px 0 48px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--ink-soft);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  letter-spacing:0.02em;
+}

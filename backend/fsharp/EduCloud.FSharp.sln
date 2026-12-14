@@ -1,0 +1,2 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Générer avec : dotnet new sln -n EduCloud.FSharp && dotnet sln add src/*/*.fsproj tests/*/*.fsproj

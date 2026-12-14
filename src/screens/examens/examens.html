@@ -1,0 +1,66 @@
+<!-- ================= ÉCRAN : EXAMENS OFFICIELS ================= -->
+<section class="screen" id="screen-examens">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbExamens"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="examBadge">Secondaire · Module 05</span>
+          <h2>Dépôt du dossier de candidat aux examens officiels</h2>
+          <p>Le candidat dépose son dossier complet d'examen (BEPC, Probatoire ou Baccalauréat) directement sur la plateforme, avec toutes les pièces du dossier scannées. La plateforme vérifie que chaque pièce est présente avant de valider le dépôt.</p>
+        </div>
+        <button class="btn-back" id="backFromExamens">← Retour</button>
+      </div>
+
+      <!-- en-tête établissement (logo, nom, site web, contacts) -->
+      <div class="insc-letterhead" id="examLetterhead"></div>
+
+      <form id="examForm" autocomplete="off">
+        <fieldset class="insc-fieldset" id="examFieldsetIdentite" disabled-look="true">
+          <legend>Identité du candidat</legend>
+          <div class="insc-grid">
+            <div class="insc-field"><label for="exam_nom">Nom du candidat</label><input id="exam_nom" name="nom"></div>
+            <div class="insc-field"><label for="exam_prenom">Prénom(s) du candidat</label><input id="exam_prenom" name="prenom"></div>
+            <div class="insc-field"><label for="exam_examen">Examen concerné</label>
+              <select id="exam_examen" name="examen">
+                <option value="">— Choisir —</option>
+                <option>BEPC</option><option>Probatoire</option><option>Baccalauréat</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="exam_centre">Centre d'examen</label><input id="exam_centre" name="centre"></div>
+            <div class="insc-field"><label for="exam_annee">Année scolaire</label>
+              <select id="exam_annee" name="annee_scolaire">
+                <option value="">— Choisir —</option>
+                <option>2026-2027</option><option>2027-2028</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="exam_tel">Contact téléphonique du candidat / parent</label><input id="exam_tel" name="tel" type="tel" placeholder="+237 6XX XX XX XX"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="insc-fieldset" id="examFieldsetDossier" disabled-look="true">
+          <legend>Pièces du dossier à déposer (scannées)</legend>
+          <p class="insc-auto-note">Déposez chaque pièce requise au format image ou PDF scanné. Toutes les pièces doivent être fournies pour valider le dossier.</p>
+          <div id="examUploads"></div>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="examSubmitBtn">Valider le dépôt du dossier</button>
+          <button type="button" class="btn ghost" id="examPrintBtn" disabled>🖨️ Imprimer le récépissé</button>
+        </div>
+      </form>
+
+      <!-- aperçu imprimable du récépissé -->
+      <div class="insc-preview" id="examPreview">
+        <div class="insc-sheet print-area" id="exam-printable">
+          <div class="insc-letterhead" id="examLetterheadPrint"></div>
+          <h3 style="text-align:center;font-family:var(--font-display);margin:6px 0 20px;" id="examPreviewTitle">Récépissé de dépôt de dossier — Examens officiels</h3>
+          <div id="examPreviewRows"></div>
+          <div id="examPreviewDocs" style="margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

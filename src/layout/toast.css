@@ -1,0 +1,18 @@
+/* ============================================================================
+   GESCOLA · Notifications éphémères (#toast)
+   ============================================================================ */
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px);
+  background:var(--ink); color:var(--paper);
+  font-family:var(--font-mono); font-size:12.5px;
+  padding:12px 20px; border-radius:8px;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+  z-index:100;
+  max-width:90vw; text-align:center;
+}
+#toast.show{opacity:1; transform:translate(-50%,0);}
+
+

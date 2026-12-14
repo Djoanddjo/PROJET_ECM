@@ -1,0 +1,27 @@
+/* ============================================================================
+   GESCOLA · Frais de scolarité
+   ============================================================================ */
+
+/* ============ FRAIS DE SCOLARITÉ ============ */
+.frais-account{
+  border:1.5px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--paper-2); margin-bottom:22px;
+}
+.frais-account.configured{border-color:var(--gold);}
+.frais-account-row{display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end;}
+.frais-account-row .insc-field{min-width:160px;}
+.frais-status-chip{
+  display:inline-block; font-family:var(--font-mono); font-size:10.5px; padding:3px 10px; border-radius:12px;
+}
+.frais-status-chip.attente{background:#F3E4C6; color:#7A5A17;}
+.frais-status-chip.admis{background:var(--primaire-tint); color:var(--primaire-dark);}
+.frais-eleve-list{list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:6px;}
+.frais-eleve-list li{
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:8px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px;
+}
+.frais-payment-item{
+  border:1.5px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:var(--paper);
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.frais-payment-meta{font-size:13px;}
+.frais-payment-meta .frais-meta-sub{font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); display:block; margin-top:2px;}

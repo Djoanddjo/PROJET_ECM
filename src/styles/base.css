@@ -1,0 +1,24 @@
+/* ============================================================================
+   GESCOLA · Reset, corps de page, conteneur .wrap
+   ============================================================================ */
+
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(201,162,75,0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(43,88,118,0.05), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(193,72,58,0.04), transparent 55%),
+    linear-gradient(180deg, #F6F2E7 0%, #F2EDE0 100%);
+  background-attachment: fixed;
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}

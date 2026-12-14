@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup><ItemGroup>
+<Compile Include="Payroll.fs" />
+</ItemGroup>
+<ItemGroup>
+<ProjectReference Include="../EduCloud.Contracts/EduCloud.Contracts.fsproj" />
+<ProjectReference Include="../EduCloud.Rules/EduCloud.Rules.fsproj" />
+</ItemGroup>
+</Project>

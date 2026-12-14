@@ -1,0 +1,69 @@
+<!-- ================= ÉCRAN 6 : REGISTRE NUMÉRIQUE DE CLASSE ================= -->
+<section class="screen" id="screen-registre">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbRegistre"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 02</span>
+          <h2>Registre numérique de classe</h2>
+          <p>L'en-tête (établissement, classe, titulaire) se configure automatiquement à partir des paramètres de l'établissement. La fiche de présence des élèves et la note de l'enseignant se remplissent manuellement, chaque jour.</p>
+        </div>
+        <button class="btn-back" id="backFromRegistre">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="regisClasseSelect">Classe :</label> <select id="regisClasseSelect"></select>
+        <span class="regis-date" id="regisDate"></span>
+      </div>
+
+      <div id="regis-printable" class="print-area">
+        <!-- en-tête : entièrement automatique, non modifiable manuellement -->
+        <div class="insc-letterhead" id="regisLetterhead"></div>
+
+        <form id="regisForm" autocomplete="off">
+          <fieldset class="insc-fieldset">
+            <legend>Fiche de présence des élèves — à remplir manuellement</legend>
+            <ul class="regis-attendance-list" id="regisAttendanceList"></ul>
+          </fieldset>
+
+          <fieldset class="insc-fieldset">
+            <legend>Note de présence de l'enseignant pour la leçon — à remplir manuellement</legend>
+            <div class="insc-grid">
+              <div class="insc-field">
+                <label for="regisMatiere">Matière / discipline enseignée</label>
+                <input type="text" id="regisMatiere" placeholder="Ex. Mathématiques">
+              </div>
+              <div class="insc-field">
+                <label for="regisTheme">Thème / titre de la leçon</label>
+                <input type="text" id="regisTheme" placeholder="Ex. Les fractions simples">
+              </div>
+              <div class="insc-field">
+                <label for="regisHeureDebut">Heure de début</label>
+                <input type="time" id="regisHeureDebut">
+              </div>
+              <div class="insc-field">
+                <label for="regisHeureFin">Heure de fin</label>
+                <input type="time" id="regisHeureFin">
+              </div>
+              <div class="insc-field full regis-certify">
+                <label><input type="checkbox" id="regisEffectue"> Je certifie avoir effectivement dispensé ce cours</label>
+              </div>
+              <div class="insc-field full">
+                <label for="regisObservations">Observations de l'enseignant</label>
+                <textarea id="regisObservations" rows="3" style="font-family:var(--font-body);font-size:14px;padding:9px 11px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);resize:vertical;"></textarea>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="insc-actions">
+        <button type="button" class="btn primary" id="regisSaveBtn">Enregistrer le registre du jour</button>
+        <button type="button" class="btn ghost" id="regisPrintBtn">🖨️ Imprimer / Télécharger en PDF</button>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<!-- ================= ÉCRAN 7 : EMPLOI DU TEMPS & PROGRAMMES ================= -->
+<section class="screen" id="screen-emploi">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbEmploi"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge">Primaire · Module 03</span>
+          <h2>Emploi du temps &amp; programmes des matières</h2>
+          <p>La direction dépose, pour chaque classe, l'emploi du temps et le programme des matières (avec les intitulés de cours fournis par l'enseignant). Les élèves, enseignants et encadreurs peuvent ensuite consulter et télécharger ces documents en lecture seule, sans pouvoir les modifier.</p>
+        </div>
+        <button class="btn-back" id="backFromEmploi">← Retour</button>
+      </div>
+
+      <div class="regis-toolbar">
+        <label for="emploiClasseSelect">Classe :</label> <select id="emploiClasseSelect"></select>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-card">
+          <h4>📅 Emploi du temps</h4>
+          <p class="doc-sub">Document déposé par la direction, au format PDF, afin d'en conserver fidèlement la mise en page à la consultation et au téléchargement.</p>
+
+          <div class="doc-deposit">
+            <span class="doc-role-tag">Dépôt — Direction</span>
+            <label class="doc-upload-label" for="emploiFileEDT">📎 Déposer / remplacer le fichier</label>
+            <input type="file" id="emploiFileEDT" accept=".pdf,application/pdf">
+          </div>
+
+          <div class="doc-consult">
+            <span class="doc-role-tag">Consultation — Élèves, enseignants, encadreurs (lecture seule)</span>
+            <div class="doc-current" id="emploiCurrentEDT"></div>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <h4>📘 Programme des matières</h4>
+          <p class="doc-sub">Document déposé par la direction, avec les intitulés de cours transmis par l'enseignant, au format PDF.</p>
+
+          <div class="doc-deposit">
+            <span class="doc-role-tag">Dépôt — Direction</span>
+            <label class="doc-upload-label" for="emploiFileProg">📎 Déposer / remplacer le fichier</label>
+            <input type="file" id="emploiFileProg" accept=".pdf,application/pdf">
+          </div>
+
+          <div class="doc-consult">
+            <span class="doc-role-tag">Consultation — Élèves, enseignants, encadreurs (lecture seule)</span>
+            <div class="doc-current" id="emploiCurrentProg"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+/* ============================================================================
+   GESCOLA · En-tête permanent (marque, tampon dossier)
+   ============================================================================ */
+
+/* ---------- header ---------- */
+header.top{
+  border-bottom:1px solid var(--line);
+  padding:18px 0 16px;
+  background:var(--paper);
+  position:sticky; top:0; z-index:50;
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:14px;cursor:pointer;}
+.brand .mark{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:28px;
+  letter-spacing:0.5px;
+}
+.brand .mark span{color:var(--gold);}
+.brand .tagline{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+}
+.stamp{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+  padding:5px 10px;
+  border-radius:4px;
+  white-space:nowrap;
+  background:var(--paper-2);
+}

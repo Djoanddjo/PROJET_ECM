@@ -1,0 +1,103 @@
+<!-- ================= ÉCRAN 8 : CARNET DE NOTES & BULLETINS ================= -->
+<section class="screen" id="screen-notes">
+  <div class="wrap">
+    <nav class="breadcrumb" id="breadcrumbNotes"></nav>
+    <div class="folder insc-wrap">
+
+      <div class="detail-head">
+        <div>
+          <span class="idx-badge" id="notesIdxBadge"></span>
+          <h2 id="notesTitle"></h2>
+          <p id="notesDesc"></p>
+        </div>
+        <button class="btn-back" id="backFromNotes">← Retour</button>
+      </div>
+
+      <div class="insc-letterhead" id="notesLetterhead"></div>
+
+      <!-- ===== Publication des notes (enseignant) ===== -->
+      <h3 style="margin:26px 0 4px;">Publier les notes d'une évaluation</h3>
+      <p class="notes-teacher-tag">⚠️ Modifiable uniquement par l'enseignant du cours concerné — l'authentification par rôle n'est pas encore implémentée dans cette maquette.</p>
+
+      <form id="notesForm" autocomplete="off">
+        <fieldset class="insc-fieldset">
+          <div class="notes-toolbar">
+            <div class="insc-field"><label for="notesClasse">Classe</label>
+              <select id="notesClasse"></select>
+            </div>
+            <div class="insc-field"><label for="notesMatiere">Matière</label>
+              <input id="notesMatiere" list="notesMatiereList" placeholder="Ex. Mathématiques">
+              <datalist id="notesMatiereList">
+                <option value="Français"></option><option value="Mathématiques"></option>
+                <option value="Éveil scientifique"></option><option value="Histoire-Géographie / ECM"></option>
+                <option value="Anglais"></option><option value="Éducation physique et sportive"></option>
+                <option value="Arts plastiques"></option><option value="Chant / Poésie"></option>
+              </datalist>
+            </div>
+            <div class="insc-field"><label for="notesIntitule">Intitulé de l'évaluation</label>
+              <input id="notesIntitule" placeholder="Ex. Devoir n°1">
+            </div>
+            <div class="insc-field"><label for="notesTrimestre">Trimestre</label>
+              <select id="notesTrimestre">
+                <option value="">— Choisir —</option>
+                <option value="1">Trimestre 1</option>
+                <option value="2">Trimestre 2</option>
+                <option value="3">Trimestre 3</option>
+              </select>
+            </div>
+            <div class="insc-field"><label for="notesDate">Date</label>
+              <input type="date" id="notesDate">
+            </div>
+            <div class="insc-field"><label for="notesCoef">Coefficient</label>
+              <input type="number" id="notesCoef" min="1" max="20" step="0.5" value="1" placeholder="Ex. 2">
+            </div>
+            <div class="insc-field"><label for="notesAppreciation">Appréciation (générale de l'évaluation)</label>
+              <input id="notesAppreciation" placeholder="Ex. Travail régulier">
+            </div>
+            <div class="insc-field"><label for="notesEnseignant">Enseignant</label>
+              <input id="notesEnseignant" placeholder="Nom de l'enseignant">
+            </div>
+          </div>
+
+          <ul class="notes-list" id="notesStudentList"></ul>
+        </fieldset>
+
+        <div class="insc-actions">
+          <button type="submit" class="btn primary" id="notesPublishBtn">Publier les notes</button>
+        </div>
+      </form>
+
+      <div class="notes-history" id="notesHistory"></div>
+
+      <!-- ===== Bulletins (génération automatique) ===== -->
+      <h3 style="margin:34px 0 4px;">Bulletins — génération automatique</h3>
+      <p class="notes-teacher-tag">Calculés à partir des notes publiées ci-dessus. Aucune saisie manuelle.</p>
+
+      <div class="notes-toolbar">
+        <div class="insc-field"><label for="bullClasse">Classe</label>
+          <select id="bullClasse"></select>
+        </div>
+        <div class="insc-field"><label for="bullEleve">Élève</label>
+          <select id="bullEleve"></select>
+        </div>
+        <div class="insc-field"><label for="bullPeriode">Période</label>
+          <select id="bullPeriode">
+            <option value="sequence">Bulletin séquentiel (évaluation)</option>
+            <option value="1">Bulletin — Trimestre 1</option>
+            <option value="2">Bulletin — Trimestre 2</option>
+            <option value="3">Bulletin — Trimestre 3</option>
+            <option value="annee">Bulletin annuel (année complète)</option>
+          </select>
+        </div>
+        <div class="insc-field" id="bullSeqField" style="display:none;"><label for="bullSequence">Évaluation / séquence</label>
+          <select id="bullSequence"></select>
+        </div>
+        <button type="button" class="btn primary" id="bullGenerateBtn" style="align-self:flex-end;">Générer le(s) bulletin(s)</button>
+        <button type="button" class="btn ghost" id="bullPrintBtn" style="align-self:flex-end;" disabled>🖨️ Imprimer / Télécharger en PDF</button>
+      </div>
+
+      <div id="bulletinZone" class="print-area"></div>
+
+    </div>
+  </div>
+</section>
